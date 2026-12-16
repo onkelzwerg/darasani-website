@@ -33,8 +33,9 @@ test.describe('Wurzeladresse nach Browsersprache', () => {
     test('shows a link to /en/ and to /sw/', async ({ page }) => {
       await page.goto('/');
       await expect(page).toHaveURL(/\/$/);
-      await expect(page.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en/');
-      await expect(page.getByRole('link', { name: 'Kiswahili' })).toHaveAttribute('href', '/sw/');
+      const main = page.getByRole('main');
+      await expect(main.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en/');
+      await expect(main.getByRole('link', { name: 'Kiswahili' })).toHaveAttribute('href', '/sw/');
     });
   });
 });
@@ -42,8 +43,9 @@ test.describe('Wurzeladresse nach Browsersprache', () => {
 test('answers an unknown address with the 404 page in both languages', async ({ page }) => {
   const response = await page.goto('/en/no-such-page/');
   expect(response?.status()).toBe(404);
-  await expect(page.getByRole('link', { name: /start page/i })).toHaveAttribute('href', '/en/');
-  await expect(page.getByRole('link', { name: /ukurasa wa mwanzo/i })).toHaveAttribute(
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: /start page/i })).toHaveAttribute('href', '/en/');
+  await expect(main.getByRole('link', { name: /ukurasa wa mwanzo/i })).toHaveAttribute(
     'href',
     '/sw/',
   );
