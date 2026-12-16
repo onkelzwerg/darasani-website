@@ -5,7 +5,16 @@
  */
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
-import { missingTranslations, unreviewedTexts } from './index.ts';
+import { operator } from '../site.ts';
+import {
+  listPlaceholders,
+  missingTranslations,
+  openPlaceholders,
+  unreviewedTexts,
+} from './index.ts';
+
+/** A release build (WEBSITE_RELEASE=1) refuses open details of the operator (D7). */
+const isRelease = () => process.env.WEBSITE_RELEASE === '1';
 
 export function websiteChecks(): AstroIntegration {
   return {
@@ -18,6 +27,19 @@ export function websiteChecks(): AstroIntegration {
         const missing = missingTranslations(dist);
         if (missing.length > 0) {
           problems.push(`Pages missing in the other language (website D3): ${missing.join(', ')}`);
+        }
+
+        const open = openPlaceholders(operator);
+        if (open.length > 0) {
+          if (isRelease()) {
+            problems.push(
+              `Release build (WEBSITE_RELEASE=1) refused: details of the operator are still placeholders in src/site.ts (D7): ${listPlaceholders(open)}`,
+            );
+          } else {
+            logger.warn(
+              `Operator details are still placeholders in src/site.ts (D7), a release build would fail: ${listPlaceholders(open)}`,
+            );
+          }
         }
 
         const unreviewed = unreviewedTexts();
