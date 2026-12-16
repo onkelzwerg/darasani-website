@@ -42,3 +42,52 @@ describe('Website auf Englisch und Kiswahili', () => {
     }
   });
 });
+
+describe('Sprachwechsel auf derselben Seite', () => {
+  /** hreflang → href of the alternate links in the head of a page. */
+  const alternates = (html: string) =>
+    Object.fromEntries(
+      [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [
+        m[1],
+        m[2],
+      ]),
+    );
+
+  it('Alternative Sprachfassung angegeben', () => {
+    expect(alternates(page('sw/privacy'))).toEqual({
+      en: 'https://darasani.app/en/privacy/',
+      sw: 'https://darasani.app/sw/privacy/',
+      de: 'https://darasani.app/de/datenschutz/',
+      'x-default': 'https://darasani.app/en/privacy/',
+    });
+    expect(alternates(page('en/contact'))).toEqual({
+      en: 'https://darasani.app/en/contact/',
+      sw: 'https://darasani.app/sw/contact/',
+      'x-default': 'https://darasani.app/en/contact/',
+    });
+  });
+
+  it('links the language switch to the same page in the other language', () => {
+    const html = page('en/contact');
+    expect(html).toMatch(/<a href="\/sw\/contact\/" hreflang="sw" lang="sw"/);
+  });
+
+  it('lists every page of both languages in sitemap.xml, with its alternates', () => {
+    const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+    for (const path of ['', 'contact/', 'legal-notice/', 'privacy/']) {
+      for (const lang of ['en', 'sw']) {
+        expect(sitemap).toContain(`<loc>https://darasani.app/${lang}/${path}</loc>`);
+      }
+    }
+    expect(sitemap).toContain('<loc>https://darasani.app/de/impressum/</loc>');
+    expect(sitemap).toContain(
+      '<xhtml:link rel="alternate" hreflang="sw" href="https://darasani.app/sw/contact/"/>',
+    );
+  });
+
+  it('names the sitemap in robots.txt', () => {
+    const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+    expect(robots).toContain('User-agent: *');
+    expect(robots).toContain('Sitemap: https://darasani.app/sitemap.xml');
+  });
+});

@@ -4,8 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 export const PORT = 4400;
 
 /**
- * Website D11: the built site through `astro preview`, on a computer and on a 320 px phone in
- * Chromium, and on an iPhone in WebKit.
+ * Website D11: the built site through a static file server (e2e/static-server.ts), on a computer
+ * and on a 320 px phone in Chromium, and on an iPhone in WebKit.
  */
 export default defineConfig({
   testDir: './e2e',
@@ -31,10 +31,10 @@ export default defineConfig({
     { name: 'iphone', use: { ...devices['iPhone 15'] } },
   ],
   webServer: {
-    // The build, as it will be served: test depends on build in turbo.json, e2e builds here.
-    command: `pnpm build && pnpm exec astro preview --port ${PORT}`,
+    // The build, served as a static host would serve it. `astro preview` starts in the
+    // background without a terminal, so Playwright could not stop it.
+    command: `pnpm build && node e2e/static-server.ts ${PORT}`,
     url: `http://localhost:${PORT}/en/`,
-    env: { ASTRO_TELEMETRY_DISABLED: '1' },
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },
