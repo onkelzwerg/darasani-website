@@ -147,6 +147,9 @@ const languages = Object.entries(alternates) as [PageLang, string][];
   .site-footer a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    /* 44 × 44 px also for short links such as "English" (D10) */
+    min-width: 44px;
     min-height: 44px;
     color: var(--footer-text);
   }

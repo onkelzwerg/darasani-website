@@ -148,6 +148,9 @@ const languages = Object.entries(alternates) as [PageLang, string][];
   .site-nav a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    /* 44 × 44 px also for short entries such as "FAQ" (D10) */
+    min-width: 44px;
     min-height: 44px;
     color: var(--ink);
     font-size: 16px;
