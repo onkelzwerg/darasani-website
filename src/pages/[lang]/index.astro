@@ -1,5 +1,15 @@
 ---
 export function getStaticPaths() {
-  return [];
+  return [{ params: { lang: 'en' } }, { params: { lang: 'sw' } }];
 }
+const { lang } = Astro.params;
 ---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <title>darasani</title>
+  </head>
+  <body></body>
+</html>
