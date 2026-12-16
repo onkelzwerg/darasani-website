@@ -2,8 +2,9 @@
  * Checks of the build output (website D3, D7, D8). Pure functions over the folder dist/, used by
  * the integration in ./integration.ts after every build and by the tests.
  */
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import de from '../content/de.ts';
 import en from '../content/en.ts';
 import sw from '../content/sw.ts';
@@ -70,7 +71,23 @@ const TEXT_FILES: { file: string; reviewed: boolean }[] = [
   { file: 'src/content/de.ts', reviewed: de.reviewed },
 ];
 
+/** The legal texts in src/legal/<lang>/*.md with `reviewed` from their frontmatter. */
+function legalTextFiles(): { file: string; reviewed: boolean }[] {
+  const legal = fileURLToPath(new URL('../legal/', import.meta.url));
+  return filesBelow(legal)
+    .filter((path) => path.endsWith('.md'))
+    .map((path) => {
+      const front = /^---\n([\s\S]*?)\n---/.exec(readFileSync(join(legal, path), 'utf8'))?.[1];
+      return {
+        file: `src/legal/${path}`,
+        reviewed: !/^reviewed:\s*false\s*$/m.test(front ?? 'reviewed: false'),
+      };
+    });
+}
+
 /** Kiswahili texts nobody with Kiswahili as working language has read yet, as file paths. */
 export function unreviewedTexts(): string[] {
-  return TEXT_FILES.filter((text) => !text.reviewed).map((text) => text.file);
+  return [...TEXT_FILES, ...legalTextFiles()]
+    .filter((text) => !text.reviewed)
+    .map((text) => text.file);
 }

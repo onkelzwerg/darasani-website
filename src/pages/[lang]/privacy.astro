@@ -1,15 +1,9 @@
 ---
-import { TEXTS } from '../../content/index.ts';
-import Page from '../../layouts/Page.astro';
-import { alternatesOf, langPaths, type Lang } from '../../i18n.ts';
+import LegalPage from '../../components/LegalPage.astro';
+import { langPaths, type Lang } from '../../i18n.ts';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
-const meta = TEXTS[lang].meta.privacy;
 ---
 
-<Page lang={lang} meta={meta} alternates={alternatesOf('privacy')}>
-  <div class="container">
-    <h1 class="h2">{meta.title}</h1>
-  </div>
-</Page>
+<LegalPage lang={lang} doc="privacy" />

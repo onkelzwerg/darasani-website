@@ -26,6 +26,8 @@ export interface Frame {
     legalNotice: string;
     privacy: string;
   };
+  /** Heading of the summary above the privacy policy ("In short"). */
+  legalSummary: string;
 }
 
 /** Fixed numbers of entries, so both languages have the same items. */
@@ -133,7 +135,16 @@ export interface ContactText {
 
 /** All texts of the website in English or Kiswahili; both files fulfil this type. */
 export interface SiteText extends SiteFrame {
-  meta: Record<PageKey, PageMeta>;
+  /** Title and description of the legal texts come from their Markdown files (src/legal/). */
+  meta: Record<Exclude<PageKey, 'legalNotice' | 'privacy'>, PageMeta>;
+  /** Notice above a translated legal text: the German version is authoritative (D3). */
+  legal: {
+    before: string;
+    /** Text of the link to the German version, per legal text. */
+    legalNotice: string;
+    privacy: string;
+    after: string;
+  };
   home: HomeText;
   contact: ContactText;
 }

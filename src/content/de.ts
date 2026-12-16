@@ -12,6 +12,7 @@ const de = {
     legalNotice: 'Impressum',
     privacy: 'Datenschutzerklärung',
   },
+  legalSummary: 'Kurz gesagt',
 } satisfies Frame;
 
 export default de;

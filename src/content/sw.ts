@@ -27,6 +27,13 @@ const sw = {
     legalNotice: 'Taarifa za kisheria',
     privacy: 'Sera ya faragha',
   },
+  legalSummary: 'Kwa ufupi',
+  legal: {
+    before: 'Hii ni tafsiri. Toleo la Kijerumani pekee ndilo lenye nguvu kisheria: ',
+    legalNotice: 'Impressum (Kijerumani)',
+    privacy: 'Datenschutzerklärung (Kijerumani)',
+    after: '.',
+  },
   meta: {
     home: {
       title: 'darasani – Usimamizi wa shule kwa Tanzania',
@@ -37,15 +44,6 @@ const sw = {
       title: 'Mawasiliano – darasani',
       description:
         'Tueleze kuhusu shule yako. Tutakuonyesha darasani na kujibu maswali yako, kwa Kiswahili au Kiingereza.',
-    },
-    legalNotice: {
-      title: 'Taarifa za kisheria – darasani',
-      description: 'Nani anatoa tovuti hii, na jinsi ya kuwasiliana naye.',
-    },
-    privacy: {
-      title: 'Sera ya faragha – darasani',
-      description:
-        'Jinsi tovuti hii inavyoshughulikia taarifa binafsi: hakuna vidakuzi, hakuna ufuatiliaji, hakuna kinachopakiwa kutoka seva nyingine.',
     },
   },
   home: {

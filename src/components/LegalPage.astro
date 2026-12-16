@@ -1,0 +1,109 @@
+---
+/**
+ * A legal text (website D3, D7): legal notice or privacy policy in one language. English and
+ * Kiswahili name the German version as authoritative and link it; the privacy policy starts with
+ * its summary ("In short", board).
+ */
+import { FRAMES, TEXTS } from '../content/index.ts';
+import Page from '../layouts/Page.astro';
+import { GERMAN_PATHS, alternatesOf, isLang, type PageLang } from '../i18n.ts';
+import { legalText, type LegalDoc } from '../legal/index.ts';
+
+interface Props {
+  lang: PageLang;
+  doc: LegalDoc;
+}
+const { lang, doc } = Astro.props;
+const key = doc === 'legal-notice' ? 'legalNotice' : 'privacy';
+const { front, html } = await legalText(lang, doc);
+const translated = isLang(lang) ? TEXTS[lang].legal : null;
+const meta = { title: `${front.title} – darasani`, description: front.description };
+---
+
+<Page lang={lang} meta={meta} alternates={alternatesOf(key)}>
+  <article class="container legal">
+    <h1 class="h2">{front.title}</h1>
+    {
+      translated && (
+        <p class="legal__authoritative" data-authoritative>
+          {translated.before}
+          <a href={GERMAN_PATHS[key]} hreflang="de" lang="de">
+            {translated[key]}
+          </a>
+          {translated.after}
+        </p>
+      )
+    }
+    {
+      front.summary && (
+        <aside class="legal__summary" aria-labelledby="legal-summary">
+          <strong id="legal-summary">{FRAMES[lang].legalSummary}</strong>
+          <p>{front.summary}</p>
+        </aside>
+      )
+    }
+    <div class="legal__text" set:html={html} />
+  </article>
+</Page>
+
+<style>
+  .legal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: calc(760px + 2 * var(--gutter));
+    margin-inline: 0 auto;
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-9);
+    /* Long German words such as "Verbraucherstreitbeilegung" on a 320 px phone */
+    hyphens: auto;
+  }
+
+  .legal__authoritative {
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--ochre-700);
+    background: var(--white);
+    color: var(--grey-700);
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .legal__authoritative a {
+    color: var(--teal-700);
+    font-weight: 600;
+  }
+
+  .legal__summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: 1px solid var(--teal-100);
+    border-radius: var(--radius);
+    background: var(--teal-50);
+  }
+
+  .legal__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    color: var(--grey-700);
+    overflow-wrap: anywhere;
+  }
+
+  .legal__text :global(h2) {
+    margin-top: var(--space-5);
+    color: var(--ink);
+    font-family: var(--font-head);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 30px;
+  }
+
+  @media (max-width: 767px) {
+    .legal {
+      padding-top: var(--space-7);
+      padding-bottom: 64px;
+    }
+  }
+</style>

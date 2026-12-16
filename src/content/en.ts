@@ -26,6 +26,13 @@ const en = {
     legalNotice: 'Legal notice',
     privacy: 'Privacy policy',
   },
+  legalSummary: 'In short',
+  legal: {
+    before: 'This is a translation. Only the German version is legally binding: ',
+    legalNotice: 'Impressum (German)',
+    privacy: 'Datenschutzerklärung (German)',
+    after: '.',
+  },
   meta: {
     home: {
       title: 'darasani – School management for Tanzania',
@@ -36,15 +43,6 @@ const en = {
       title: 'Contact – darasani',
       description:
         'Tell us about your school. We show you darasani and answer your questions, in English or Kiswahili.',
-    },
-    legalNotice: {
-      title: 'Legal notice – darasani',
-      description: 'Who provides this website, and how to reach them.',
-    },
-    privacy: {
-      title: 'Privacy policy – darasani',
-      description:
-        'How this website handles personal data: no cookies, no tracking, nothing loaded from other servers.',
     },
   },
   home: {
