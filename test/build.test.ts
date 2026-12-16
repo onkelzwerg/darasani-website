@@ -2,7 +2,7 @@
  * Tests against the build output in dist/ (website D11). `test` depends on `build` in
  * turbo.json, so dist/ is fresh when they run.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -87,6 +87,71 @@ describe('Startseite nach dem Board', () => {
   it('links the user guide in the language of the page', () => {
     expect(page('en')).toContain('href="https://docs.darasani.app/en/"');
     expect(page('sw')).toContain('href="https://docs.darasani.app/sw/"');
+  });
+});
+
+describe('Impressum und Datenschutz von jeder Seite erreichbar', () => {
+  /** Every HTML page of the build, as path below dist/ with its file. */
+  const htmlFiles = (dir = dist): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) return htmlFiles(path);
+      return entry.name.endsWith('.html') ? [path] : [];
+    });
+  const LEGAL: Record<string, { notice: string; privacy: string }> = {
+    en: { notice: '/en/legal-notice/', privacy: '/en/privacy/' },
+    sw: { notice: '/sw/legal-notice/', privacy: '/sw/privacy/' },
+    de: { notice: '/de/impressum/', privacy: '/de/datenschutz/' },
+  };
+  /** The page at an address, e.g. /de/impressum/. */
+  const target = (href: string) => page(href.replace(/^\/|\/$/g, ''));
+
+  it('Impressum mit einem Klick', () => {
+    const files = htmlFiles();
+    expect(files.length).toBeGreaterThanOrEqual(13);
+    for (const file of files) {
+      const html = readFileSync(file, 'utf8');
+      const lang = /<html lang="(\w+)"/.exec(html)?.[1] ?? '';
+      const expected = LEGAL[lang];
+      expect(expected, file).toBeDefined();
+      for (const kind of ['notice', 'privacy'] as const) {
+        const href = new RegExp(`<a href="([^"]+)" data-footer-legal="${kind}"`).exec(html)?.[1];
+        expect(href, `${file} ${kind}`).toBe(expected![kind]);
+        // The link leads to the legal text in the language of the page.
+        expect(target(href!)).toMatch(new RegExp(`<html lang="${lang}"`));
+      }
+    }
+  });
+
+  it('has the German legal texts at /de/impressum/ and /de/datenschutz/', () => {
+    for (const path of ['impressum', 'datenschutz']) {
+      expect(existsSync(join(dist, 'de', path, 'index.html')), path).toBe(true);
+    }
+    expect(firstText(target('/de/impressum/'), 'h1')).toBe('Impressum');
+    expect(firstText(target('/de/datenschutz/'), 'h1')).toBe('Datenschutzerklärung');
+    expect(firstText(target('/en/legal-notice/'), 'h1')).toBe('Legal notice');
+    expect(firstText(target('/en/privacy/'), 'h1')).toBe('Privacy policy');
+  });
+
+  it('Deutsche Fassung ist maßgeblich', () => {
+    const sw = page('sw/privacy');
+    const notice = /<[^>]+data-authoritative[^>]*>([\s\S]*?)<\/(?:p|div|aside)>/.exec(sw)?.[0];
+    expect(notice).toBeTruthy();
+    expect(notice).toContain('href="/de/datenschutz/"');
+    expect(notice).toMatch(/Kijerumani/);
+    expect(page('sw/legal-notice')).toMatch(/data-authoritative[\s\S]*?href="\/de\/impressum\/"/);
+    expect(page('en/privacy')).toMatch(/data-authoritative[\s\S]*?href="\/de\/datenschutz\/"/);
+    expect(page('de/datenschutz')).not.toContain('data-authoritative');
+  });
+
+  it('fills in the details of the operator and shows open ones in brackets', () => {
+    for (const path of ['en/legal-notice', 'sw/legal-notice', 'de/impressum', 'de/datenschutz']) {
+      expect(existsSync(join(dist, path, 'index.html')), path).toBe(true);
+      const html = page(path);
+      expect(html, path).not.toContain('{{');
+      expect(html, path).toContain('[Straße und Hausnummer]');
+    }
+    expect(page('de/impressum')).toContain('Deutschland / Germany / Ujerumani');
   });
 });
 

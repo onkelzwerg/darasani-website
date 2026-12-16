@@ -22,6 +22,13 @@ describe('Website auf Englisch und Kiswahili', () => {
   it('lists the Kiswahili texts nobody has reviewed yet', () => {
     expect(unreviewedTexts()).toContain('src/content/sw.ts');
   });
+
+  it('lists the Kiswahili legal texts nobody has reviewed yet', () => {
+    const unreviewed = unreviewedTexts();
+    expect(unreviewed).toContain('src/legal/sw/legal-notice.md');
+    expect(unreviewed).toContain('src/legal/sw/privacy.md');
+    expect(unreviewed).not.toContain('src/legal/de/privacy.md');
+  });
 });
 
 describe('Freigabe nur mit vollständigen Angaben des Betreibers', () => {
