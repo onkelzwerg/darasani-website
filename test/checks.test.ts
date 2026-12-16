@@ -3,9 +3,16 @@
  * test/fixtures/ that are built into temporary folders.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { openPlaceholders, unreviewedTexts } from '../src/checks/index.ts';
+import { join } from 'node:path';
+import {
+  filesBelow,
+  foreignResources,
+  openPlaceholders,
+  storageApis,
+  unreviewedTexts,
+} from '../src/checks/index.ts';
 import { isPlaceholder, operator, placeholder } from '../src/site.ts';
-import { build, type Build } from './fixture-build.ts';
+import { build, root, type Build } from './fixture-build.ts';
 
 describe('Website auf Englisch und Kiswahili', () => {
   let result: Build;
@@ -76,5 +83,45 @@ describe('Freigabe nur mit vollständigen Angaben des Betreibers', () => {
       expect(warning).toMatch(/street \(Straße und Hausnummer\)/);
       expect(warning).toMatch(/email \(E-Mail-Adresse\)/);
     });
+  });
+});
+
+describe('Keine Cookies, kein Tracking, keine fremden Server', () => {
+  let result: Build;
+  beforeAll(() => {
+    result = build('foreign-host');
+  });
+  afterAll(() => result?.cleanup());
+
+  it('refuses a build that loads a font from a foreign host or uses storage', () => {
+    expect(result.ok).toBe(false);
+    // The stylesheet in the HTML and the font in the CSS file
+    expect(result.output).toContain('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+    expect(result.output).toContain('https://fonts.gstatic.com/s/inter/v13/inter.woff2');
+    expect(result.output).toContain('localStorage');
+    // Links, the canonical address and the alternates load nothing.
+    expect(result.output).not.toContain('https://example.org/guide/');
+    expect(result.output).not.toContain('https://darasani.app/sw/');
+  });
+
+  it('finds the foreign hosts and the storage in the built files', () => {
+    const resources = foreignResources(result.outDir);
+    expect(resources).toEqual(
+      expect.arrayContaining([
+        'en/index.html: https://fonts.googleapis.com/css2?family=Inter&display=swap',
+        expect.stringMatching(
+          /^_astro\/.+\.css: https:\/\/fonts\.gstatic\.com\/s\/inter\/v13\/inter\.woff2$/,
+        ),
+      ]),
+    );
+    expect(resources).toHaveLength(2);
+    expect(storageApis(result.outDir)).toEqual([expect.stringMatching(/: localStorage$/)]);
+  });
+
+  it('finds no foreign host and no storage in the website (dist/)', () => {
+    const dist = join(root, 'dist');
+    expect(filesBelow(dist).length).toBeGreaterThan(10);
+    expect(foreignResources(dist)).toEqual([]);
+    expect(storageApis(dist)).toEqual([]);
   });
 });

@@ -23,6 +23,19 @@ export function openPlaceholders(values: Record<string, Value>): OpenPlaceholder
   );
 }
 
+/**
+ * Addresses on foreign hosts that the built HTML and CSS would load (D8), as
+ * `<file>: <address>`. Links, canonical addresses and alternates load nothing and are allowed.
+ */
+export function foreignResources(_dist: string): string[] {
+  throw new Error('foreignResources: not implemented yet');
+}
+
+/** Uses of cookies or storage in the built scripts (D8), as `<file>: <API>`. */
+export function storageApis(_dist: string): string[] {
+  throw new Error('storageApis: not implemented yet');
+}
+
 /** "street (Straße und Hausnummer), email (E-Mail-Adresse)" for messages of the build. */
 export const listPlaceholders = (open: OpenPlaceholder[]): string =>
   open.map(({ field, label }) => `${field} (${label})`).join(', ');
