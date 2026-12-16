@@ -1,0 +1,293 @@
+---
+/**
+ * Header of every page (website D4, D6, D10): mark and name, main navigation, language switch to
+ * the same page in the other language, contact button. Below 1080 px the navigation sits behind a
+ * menu button (aria-expanded), which the script shows; without JavaScript the footer carries the
+ * same links.
+ */
+import { FRAMES, TEXTS } from '../content/index.ts';
+import type { Anchor } from '../content/types.ts';
+import { LANG_NAMES, LANG_SHORT, isLang, pagePath, type PageLang } from '../i18n.ts';
+import Button from './Button.astro';
+import Mark from './Mark.astro';
+
+interface Props {
+  lang: PageLang;
+  /** Path of this page in each language it exists in. */
+  alternates: Partial<Record<PageLang, string>>;
+}
+
+const { lang, alternates } = Astro.props;
+const frame = FRAMES[lang];
+const site = isLang(lang) ? TEXTS[lang] : null;
+const home = pagePath(isLang(lang) ? lang : 'en', 'home');
+const anchors: Anchor[] = ['features', 'roles', 'offline', 'privacy', 'faq'];
+const languages = Object.entries(alternates) as [PageLang, string][];
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__bar">
+    <a class="site-header__brand" href={home} aria-label={frame.homeLabel}>
+      <Mark size={32} />
+      <span aria-hidden="true">darasani</span>
+    </a>
+    {
+      site && (
+        <nav id="site-nav" class="site-nav" aria-label={site.header.navLabel}>
+          <ul>
+            {anchors.map((anchor) => (
+              <li>
+                <a href={`${home}#${anchor}`}>{site.header.nav[anchor]}</a>
+              </li>
+            ))}
+            <li class="site-nav__contact">
+              <a href={pagePath(lang as 'en' | 'sw', 'contact')}>{site.header.contact}</a>
+            </li>
+          </ul>
+        </nav>
+      )
+    }
+    <div class="site-header__tools">
+      <nav class="lang-switch" aria-label={frame.languageLabel}>
+        {
+          languages.map(([code, href]) =>
+            code === lang ? (
+              <a href={href} aria-current="page" lang={code} title={LANG_NAMES[code]}>
+                {LANG_SHORT[code]}
+              </a>
+            ) : (
+              <a href={href} hreflang={code} lang={code} title={LANG_NAMES[code]}>
+                <span aria-hidden="true">{LANG_SHORT[code]}</span>
+                <span class="visually-hidden">{LANG_NAMES[code]}</span>
+              </a>
+            ),
+          )
+        }
+      </nav>
+      {
+        site && (
+          <Button href={pagePath(lang as 'en' | 'sw', 'contact')} class="site-header__contact">
+            {site.header.contact}
+          </Button>
+        )
+      }
+      {
+        site && (
+          <button
+            type="button"
+            class="menu-button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            data-menu-button
+            data-label-open={site.header.menuOpen}
+            data-label-close={site.header.menuClose}
+            hidden
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <span class="visually-hidden" data-menu-label>
+              {site.header.menuOpen}
+            </span>
+          </button>
+        )
+      }
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-height: 76px;
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .site-header__brand:hover {
+    color: var(--ink);
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    color: var(--teal-700);
+    text-decoration: underline;
+  }
+
+  .site-nav__contact {
+    display: none;
+  }
+
+  .site-header__tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .lang-switch {
+    display: flex;
+    padding: 3px;
+    border: 1px solid var(--grey-field);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .lang-switch a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .lang-switch a[aria-current] {
+    background: var(--teal-700);
+    color: var(--white);
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--grey-field);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .menu-button[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 1080px) {
+    .menu-button {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1079px) {
+    .site-nav {
+      display: none;
+    }
+
+    /* The menu opens as a full area below the header (board: phone header). */
+    .site-header[data-open] .site-nav {
+      position: fixed;
+      inset: 64px 0 0;
+      z-index: 30;
+      display: block;
+      overflow-y: auto;
+      padding: var(--space-4) var(--margin) var(--space-7);
+      background: var(--paper);
+    }
+
+    .site-header[data-open] .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .site-header[data-open] .site-nav li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .site-header[data-open] .site-nav a {
+      display: flex;
+      min-height: 56px;
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .site-nav__contact {
+      display: list-item;
+    }
+
+    .site-header__bar {
+      min-height: 64px;
+    }
+
+    .site-header__brand {
+      gap: var(--space-2);
+      font-size: 19px;
+    }
+
+    .site-header__contact {
+      display: none;
+    }
+
+    .site-header__tools {
+      gap: 6px;
+    }
+
+    /* One word for the other language next to the menu */
+    .lang-switch {
+      padding: 0;
+      border: 0;
+    }
+
+    .lang-switch a {
+      padding: 0 8px;
+      color: var(--teal-700);
+      font-weight: 700;
+    }
+
+    .lang-switch a[aria-current] {
+      display: none;
+    }
+  }
+</style>

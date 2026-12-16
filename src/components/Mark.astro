@@ -1,0 +1,17 @@
+---
+/** The darasani mark, as in the app and the documentation (decorative next to the name). */
+interface Props {
+  size?: number;
+}
+const { size = 32 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <rect width="32" height="32" rx="9" fill="#0F766E"></rect>
+  <path
+    d="M10 25V15a6 6 0 0 1 12 0v10M7 25h18"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="2.6"
+    stroke-linecap="round"></path>
+</svg>

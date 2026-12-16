@@ -1,0 +1,103 @@
+---
+/**
+ * A phone in real size (website D4): screen 390 × 844 px, frame 12 px, so 414 × 868 px. It is
+ * never scaled; where it does not fit, the window cuts it off at an edge. On the phone the
+ * window reaches the edges of the page and cuts the frame at both sides, the screen stays 1:1.
+ */
+interface Props {
+  /** hero: cut at the bottom of the page head; feature: on a teal area, cut at the bottom. */
+  variant?: 'hero' | 'feature';
+  /** Accessible description of the drawn screen. */
+  label: string;
+}
+const { variant = 'feature', label } = Astro.props;
+---
+
+<figure class:list={['phone-window', `phone-window--${variant}`]}>
+  <div class="phone" role="img" aria-label={label} data-phone-frame>
+    <div class="phone__screen">
+      <div class="phone__island" aria-hidden="true"><span></span></div>
+      <slot />
+    </div>
+  </div>
+</figure>
+
+<style>
+  .phone-window {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .phone-window--hero {
+    flex: 0 0 414px;
+    height: 640px;
+    align-self: flex-end;
+    border-radius: 0;
+  }
+
+  .phone-window--feature {
+    height: 600px;
+    padding-top: 56px;
+    background: var(--teal-50);
+  }
+
+  .phone {
+    flex: none;
+    width: 414px;
+    height: 868px;
+    padding: 12px;
+    border-radius: 58px;
+    background: var(--ink);
+    /* Text inside the phone in the sizes of the app */
+    font-size: 15px;
+    line-height: 22px;
+    text-align: left;
+  }
+
+  .phone__screen {
+    display: flex;
+    flex-direction: column;
+    width: 390px;
+    height: 844px;
+    overflow: hidden;
+    border-radius: 47px;
+    background: var(--app-ground);
+    color: var(--ink);
+  }
+
+  .phone__island {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    height: 54px;
+    padding-top: 11px;
+    background: var(--white);
+  }
+
+  .phone__island span {
+    width: 124px;
+    height: 36px;
+    border-radius: 18px;
+    background: var(--ink);
+  }
+
+  @media (max-width: 767px) {
+    .phone-window {
+      margin-inline: calc(-1 * var(--margin));
+      border-radius: 0;
+    }
+
+    .phone-window--hero {
+      flex: none;
+      height: 470px;
+      margin-top: var(--space-3);
+    }
+
+    .phone-window--feature {
+      height: 520px;
+      padding-top: 40px;
+    }
+  }
+</style>

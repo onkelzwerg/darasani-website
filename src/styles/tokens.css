@@ -1,0 +1,64 @@
+/*
+ * Values of the design board of 2026-12-16 (website D4). Every component takes its colours,
+ * sizes and spacing from here. Text pairs reach at least 4.5 : 1.
+ */
+:root {
+  /* Colours */
+  --teal-700: #0f766e; /* brand, buttons, links */
+  --teal-900: #0a4c46; /* dark areas, hover */
+  --teal-50: #e6f4f2; /* backed notes, active language */
+  --teal-100: #c3eae5; /* text on teal 900, border of teal 50 */
+  --teal-200: #a0e0d8; /* eyebrow on teal 900 */
+  --teal-line: #289289; /* rules on teal 900 */
+  --ochre-700: #a15c07; /* eyebrows, focus ring */
+  --paper: #faf8f3; /* page ground */
+  --white: #ffffff;
+  --line: #e4e2da; /* ruled paper */
+  --rule: #d6d3c9; /* borders and rules */
+  --ink: #101828; /* text */
+  --grey-600: #5b6474; /* secondary text */
+  --grey-700: #344054; /* body text on paper */
+  --grey-field: #8a94a3; /* field borders */
+  --footer-text: #e8ebef;
+  --footer-muted: #9aa4b2;
+  --error: #b42318;
+
+  /* Status colours of the app (apps/web/src/theme/status.ts), only in the drawn app screens */
+  --status-present: #127a3a;
+  --status-present-bg: #e7f6ec;
+  --status-late: #b54708;
+  --status-late-bg: #fef0e1;
+  --status-absent: #b42318;
+  --status-absent-bg: #fdecea;
+  --status-open: #1d4ed8;
+  --status-open-bg: #e8eefd;
+  --app-ground: #f6f7f9;
+  --app-line: #e4e7ec;
+
+  /* Type */
+  --font-text: 'Figtree Variable', system-ui, sans-serif;
+  --font-head: 'Source Serif 4', Georgia, serif;
+
+  /* Spacing: 4, 8, 12, 16, 24, 32, 48, 72, 112 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+
+  /* Grid: content at most 1200 px, gutter 24 px; on the phone one column with 20 px margin */
+  --content-max: 1200px;
+  --gutter: 24px;
+  --margin: 20px;
+
+  /* Corners: 4 px as in the app; round only for status pills and avatars */
+  --radius: 4px;
+  --radius-pill: 999px;
+
+  /* Controls at least 44 px, buttons 48 px */
+  --control: 48px;
+}

@@ -1,15 +1,14 @@
 ---
-export function getStaticPaths() {
-  return [{ params: { lang: 'en' } }, { params: { lang: 'sw' } }];
-}
-const { lang } = Astro.params;
+import PhoneFrame from '../../components/PhoneFrame.astro';
+import Page from '../../layouts/Page.astro';
+import { alternatesOf, langPaths, type Lang } from '../../i18n.ts';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
 ---
 
-<!doctype html>
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <title>darasani</title>
-  </head>
-  <body></body>
-</html>
+<Page lang={lang} meta={{ title: 'darasani', description: '' }} alternates={alternatesOf('home')}>
+  <div class="container">
+    <PhoneFrame label="darasani" />
+  </div>
+</Page>

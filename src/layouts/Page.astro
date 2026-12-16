@@ -1,0 +1,54 @@
+---
+/**
+ * Layout of every page (website D4, D6, D10): language, title and description of the page,
+ * alternates for search engines, skip link, header, footer and the one script file.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { FRAMES } from '../content/index.ts';
+import type { PageMeta } from '../content/types.ts';
+import type { PageLang } from '../i18n.ts';
+
+interface Props {
+  lang: PageLang;
+  meta: PageMeta;
+  /** Path of this page in each language it exists in, this page included. */
+  alternates: Partial<Record<PageLang, string>>;
+}
+
+const { lang, meta, alternates } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const languages = Object.entries(alternates) as [PageLang, string][];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={absolute(Astro.url.pathname)} />
+    {languages.map(([code, path]) => <link rel="alternate" hreflang={code} href={absolute(path)} />)}
+    {
+      alternates.en && (
+        <link rel="alternate" hreflang="x-default" href={absolute(alternates.en)} />
+      )
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0F766E" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{FRAMES[lang].skipLink}</a>
+    <SiteHeader lang={lang} alternates={alternates} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} alternates={alternates} />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

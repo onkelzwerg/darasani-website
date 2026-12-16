@@ -1,0 +1,173 @@
+---
+/**
+ * Footer of every page (website D4, D8): the links of the start page, contact, user guide and,
+ * in the language of the page, the legal notice and the privacy policy (one click from anywhere).
+ */
+import { FRAMES, TEXTS } from '../content/index.ts';
+import {
+  DOCS_URL,
+  GERMAN_PATHS,
+  LANG_NAMES,
+  isLang,
+  pagePath,
+  type Lang,
+  type PageLang,
+} from '../i18n.ts';
+import { operatorName } from '../site.ts';
+
+interface Props {
+  lang: PageLang;
+  alternates: Partial<Record<PageLang, string>>;
+}
+
+const { lang, alternates } = Astro.props;
+const frame = FRAMES[lang];
+const site = isLang(lang) ? TEXTS[lang] : null;
+const legal = isLang(lang)
+  ? { notice: pagePath(lang, 'legalNotice'), privacy: pagePath(lang, 'privacy') }
+  : { notice: GERMAN_PATHS.legalNotice, privacy: GERMAN_PATHS.privacy };
+const columns = (l: Lang) => {
+  const text = TEXTS[l];
+  const home = pagePath(l, 'home');
+  return [
+    [
+      { href: `${home}#features`, label: text.header.nav.features },
+      { href: `${home}#offline`, label: text.header.nav.offline },
+      { href: `${home}#privacy`, label: text.header.nav.privacy },
+    ],
+    [
+      { href: pagePath(l, 'contact'), label: text.footer.contact },
+      { href: DOCS_URL[l], label: text.footer.guide },
+    ],
+  ];
+};
+const languages = Object.entries(alternates) as [PageLang, string][];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <span class="site-footer__name">darasani</span>
+        <span>{frame.footer.tagline}</span>
+      </div>
+      <nav class="site-footer__nav" aria-label={frame.footer.navLabel}>
+        {
+          site &&
+            columns(lang as Lang).map((column) => (
+              <ul>
+                {column.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            ))
+        }
+        <ul>
+          <li><a href={legal.notice} data-footer-legal="notice">{frame.footer.legalNotice}</a></li>
+          <li><a href={legal.privacy} data-footer-legal="privacy">{frame.footer.privacy}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 {operatorName()}</span>
+      <span class="site-footer__languages">
+        {
+          languages.map(([code, href], index) => (
+            <>
+              {index > 0 && <span aria-hidden="true"> · </span>}
+              {code === lang ? (
+                <span>{LANG_NAMES[code]}</span>
+              ) : (
+                <a href={href} hreflang={code} lang={code}>
+                  {LANG_NAMES[code]}
+                </a>
+              )}
+            </>
+          ))
+        }
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--footer-text);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-top: 56px;
+    padding-bottom: var(--space-6);
+  }
+
+  .site-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 360px;
+    color: var(--footer-muted);
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  .site-footer__name {
+    color: var(--footer-text);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-7);
+    font-size: 15px;
+  }
+
+  .site-footer__nav ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--footer-text);
+  }
+
+  .site-footer a:hover {
+    color: var(--white);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding-top: 20px;
+    border-top: 1px solid var(--grey-700);
+    color: var(--footer-muted);
+    font-size: 13px;
+  }
+
+  .site-footer__bottom a {
+    color: var(--footer-muted);
+  }
+</style>

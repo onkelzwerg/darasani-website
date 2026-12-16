@@ -1,0 +1,114 @@
+---
+/**
+ * Button and text link (website D4): primary (teal), secondary (outlined), text (link with
+ * arrow). 48 px high, 52 px as `large`; at most one primary button per section.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'text';
+  large?: boolean;
+  /** Renders a <button> instead of a link. */
+  type?: 'button' | 'submit';
+  full?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  large = false,
+  type,
+  full = false,
+  class: extra,
+  ...rest
+} = Astro.props;
+const classes = ['btn', `btn--${variant}`, large && 'btn--large', full && 'btn--full', extra];
+---
+
+{
+  type ? (
+    <button type={type} class:list={classes}>
+      <slot />
+    </button>
+  ) : (
+    <a href={href} class:list={classes} {...rest}>
+      <slot />
+      {variant === 'text' && (
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      )}
+    </a>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--control);
+    padding: 0 22px;
+    border: 0;
+    border-radius: var(--radius);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn--large {
+    min-height: 52px;
+    padding: 0 24px;
+    font-size: 17px;
+  }
+
+  .btn--primary {
+    background: var(--teal-700);
+    color: var(--white);
+  }
+
+  .btn--primary:hover {
+    background: var(--teal-900);
+    color: var(--white);
+  }
+
+  .btn--secondary {
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .btn--secondary:hover {
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .btn--text {
+    min-height: 44px;
+    padding: 0;
+    color: var(--teal-700);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .btn--full {
+    display: flex;
+    width: 100%;
+  }
+</style>

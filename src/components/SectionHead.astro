@@ -1,0 +1,50 @@
+---
+/** Head of a section (website D4): eyebrow, H2 and an optional lead. */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  /** Heading level: h2 for sections, h1 for the head of a page. */
+  as?: 'h1' | 'h2';
+  id?: string;
+  /** On the dark band: light eyebrow and text. */
+  dark?: boolean;
+}
+const { eyebrow, title, lead, as: Tag = 'h2', id, dark = false } = Astro.props;
+---
+
+<div class:list={['section-head', dark && 'section-head--dark']}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <Tag class="h2" id={id}>{title}</Tag>
+  {lead && <p class="section-head__lead">{lead}</p>}
+  <slot />
+</div>
+
+<style>
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .section-head__lead {
+    font-size: 18px;
+    line-height: 29px;
+    color: var(--grey-700);
+  }
+
+  .section-head--dark .eyebrow {
+    color: var(--teal-200);
+  }
+
+  .section-head--dark .section-head__lead {
+    color: var(--teal-100);
+  }
+
+  @media (max-width: 767px) {
+    .section-head__lead {
+      font-size: 17px;
+      line-height: 27px;
+    }
+  }
+</style>
