@@ -108,7 +108,8 @@ describe('Impressum und Datenschutz von jeder Seite erreichbar', () => {
 
   it('Impressum mit einem Klick', () => {
     const files = htmlFiles();
-    expect(files.length).toBeGreaterThanOrEqual(13);
+    // 4 pages each in en and sw, 2 in de, the root page and the 404 page
+    expect(files.length).toBe(12);
     for (const file of files) {
       const html = readFileSync(file, 'utf8');
       const lang = /<html lang="(\w+)"/.exec(html)?.[1] ?? '';
