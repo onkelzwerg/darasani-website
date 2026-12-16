@@ -1,12 +1,12 @@
 /**
- * Labels of the drawn app screens (website D9): the texts of the app from @tsm/i18n, so they are
- * the same as in the app in both languages. A key that does not exist fails the build.
+ * Labels of the drawn app screens (website D9): the texts of the app in both languages, from the
+ * copy in texts.ts. A key that does not exist fails the build.
  */
-import { formatDate, formatTzs, resources, type Namespace } from '@tsm/i18n';
 import { IntlMessageFormat } from 'intl-messageformat';
-import type { Lang } from './i18n.ts';
+import type { Lang } from '../i18n.ts';
+import { APP_TEXTS, type Namespace } from './texts.ts';
 
-export { formatDate, formatTzs };
+export { formatDate, formatTzs } from './formats.ts';
 
 /** The text of `key` (dotted path) in namespace `ns`, formatted with `values` (ICU). */
 export function appText(
@@ -15,7 +15,7 @@ export function appText(
   key: string,
   values?: Record<string, string | number>,
 ): string {
-  let node: unknown = resources[lang][ns];
+  let node: unknown = APP_TEXTS[lang][ns];
   for (const part of key.split('.')) {
     node = node && typeof node === 'object' ? (node as Record<string, unknown>)[part] : undefined;
   }

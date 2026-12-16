@@ -76,7 +76,7 @@ export interface HomeText {
     items: Five<{ question: string; answer: string; contact?: string }>;
   };
   cta: { title: string; primary: string; secondary: string };
-  /** Example data and descriptions of the drawn app screens (D9); labels come from @tsm/i18n. */
+  /** Example data and descriptions of the drawn app screens (D9); labels are the app's (src/app-text). */
   screens: {
     school: string;
     register: { label: string; stream: string };
