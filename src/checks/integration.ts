@@ -7,9 +7,11 @@ import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import { operator } from '../site.ts';
 import {
+  foreignResources,
   listPlaceholders,
   missingTranslations,
   openPlaceholders,
+  storageApis,
   unreviewedTexts,
 } from './index.ts';
 
@@ -17,9 +19,14 @@ import {
 const isRelease = () => process.env.WEBSITE_RELEASE === '1';
 
 export function websiteChecks(): AstroIntegration {
+  /** Origin of the website (`site`): addresses there are not foreign. */
+  let ownOrigin: string | undefined;
   return {
     name: 'website-checks',
     hooks: {
+      'astro:config:done': ({ config }) => {
+        ownOrigin = config.site ? new URL(config.site).origin : undefined;
+      },
       'astro:build:done': ({ dir, logger }) => {
         const dist = fileURLToPath(dir);
         const problems: string[] = [];
@@ -27,6 +34,20 @@ export function websiteChecks(): AstroIntegration {
         const missing = missingTranslations(dist);
         if (missing.length > 0) {
           problems.push(`Pages missing in the other language (website D3): ${missing.join(', ')}`);
+        }
+
+        const foreign = foreignResources(dist, ownOrigin);
+        if (foreign.length > 0) {
+          problems.push(
+            `Files from foreign hosts (website D8), load them from the own host instead:\n  ${foreign.join('\n  ')}`,
+          );
+        }
+
+        const storage = storageApis(dist);
+        if (storage.length > 0) {
+          problems.push(
+            `Cookies or storage in a script (website D8), the website stores nothing:\n  ${storage.join('\n  ')}`,
+          );
         }
 
         const open = openPlaceholders(operator);

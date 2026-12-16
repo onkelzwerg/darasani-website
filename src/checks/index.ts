@@ -27,13 +27,66 @@ export function openPlaceholders(values: Record<string, Value>): OpenPlaceholder
  * Addresses on foreign hosts that the built HTML and CSS would load (D8), as
  * `<file>: <address>`. Links, canonical addresses and alternates load nothing and are allowed.
  */
-export function foreignResources(_dist: string): string[] {
-  throw new Error('foreignResources: not implemented yet');
+export function foreignResources(dist: string, ownOrigin?: string): string[] {
+  const found: string[] = [];
+  const isForeign = (address: string) => {
+    if (!/^(https?:)?\/\//i.test(address)) return false;
+    return !ownOrigin || new URL(address, ownOrigin).origin !== ownOrigin;
+  };
+  const add = (file: string, address: string) => {
+    const entry = `${file}: ${address.trim()}`;
+    if (isForeign(address.trim()) && !found.includes(entry)) found.push(entry);
+  };
+  const cssAddresses = (css: string) => [
+    ...[...css.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)].map((m) => m[2]!),
+    ...[...css.matchAll(/@import\s+(['"])([^'"]+)\1/g)].map((m) => m[2]!),
+  ];
+
+  for (const file of filesBelow(dist)) {
+    const text = readFileSync(join(dist, file), 'utf8');
+    if (file.endsWith('.css')) {
+      for (const address of cssAddresses(text)) add(file, address);
+    } else if (file.endsWith('.html')) {
+      for (const [, tag, attrs = ''] of text.matchAll(/<([a-z][\w-]*)\b([^>]*)>/gi)) {
+        const attr = (name: string) =>
+          new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i')
+            .exec(attrs)
+            ?.slice(2)
+            .join('');
+        const rel = (attr('rel') ?? '').toLowerCase().split(/\s+/);
+        const loadsNothing = rel.every((value) => value === 'canonical' || value === 'alternate');
+        if (tag!.toLowerCase() === 'link' && !loadsNothing) add(file, attr('href') ?? '');
+        for (const name of ['src', 'poster', 'data']) add(file, attr(name) ?? '');
+        for (const candidate of (attr('srcset') ?? '').split(',')) {
+          add(file, candidate.trim().split(/\s+/)[0] ?? '');
+        }
+        for (const address of cssAddresses(attr('style') ?? '')) add(file, address);
+      }
+      for (const [, css] of text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) {
+        for (const address of cssAddresses(css!)) add(file, address);
+      }
+    }
+  }
+  return found;
 }
 
+const STORAGE = /\b(localStorage|sessionStorage|indexedDB|cookieStore|document\.cookie)\b/g;
+
 /** Uses of cookies or storage in the built scripts (D8), as `<file>: <API>`. */
-export function storageApis(_dist: string): string[] {
-  throw new Error('storageApis: not implemented yet');
+export function storageApis(dist: string): string[] {
+  const found = new Set<string>();
+  for (const file of filesBelow(dist)) {
+    const text = readFileSync(join(dist, file), 'utf8');
+    const scripts = file.endsWith('.js')
+      ? [text]
+      : file.endsWith('.html')
+        ? [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]!)
+        : [];
+    for (const script of scripts) {
+      for (const [api] of script.matchAll(STORAGE)) found.add(`${file}: ${api}`);
+    }
+  }
+  return [...found];
 }
 
 /** "street (Straße und Hausnummer), email (E-Mail-Adresse)" for messages of the build. */
