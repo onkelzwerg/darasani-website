@@ -1,4 +1,11 @@
 ---
+/** The 404 page (website D6), served by the host for every unknown address, in both languages. */
+import LanguageChoice from '../components/LanguageChoice.astro';
+import { notFound } from '../content/neutral.ts';
+import Page from '../layouts/Page.astro';
+import { alternatesOf } from '../i18n.ts';
 ---
 
-<html lang="en"><body></body></html>
+<Page lang="en" meta={notFound.meta} alternates={alternatesOf('home')} noindex>
+  <LanguageChoice choices={notFound.choices} />
+</Page>

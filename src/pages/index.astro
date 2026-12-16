@@ -1,4 +1,14 @@
 ---
+/**
+ * The root page (website D6): a link to each language; the script leads on to /sw/ when the
+ * browser prefers Kiswahili before English, otherwise to /en/.
+ */
+import LanguageChoice from '../components/LanguageChoice.astro';
+import { root } from '../content/neutral.ts';
+import Page from '../layouts/Page.astro';
+import { alternatesOf } from '../i18n.ts';
 ---
 
-<html lang="en"><body></body></html>
+<Page lang="en" meta={root.meta} alternates={alternatesOf('home')}>
+  <LanguageChoice choices={root.choices} redirect />
+</Page>

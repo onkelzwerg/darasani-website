@@ -1,0 +1,53 @@
+---
+/**
+ * Both languages side by side, each in its own language (website D6): the root page and the 404
+ * page. With `redirect`, the script leads on to the language the browser prefers.
+ */
+import { LANGS, pagePath, type Lang } from '../i18n.ts';
+import Button from './Button.astro';
+
+interface Props {
+  choices: Record<Lang, { heading: string; link: string }>;
+  redirect?: boolean;
+}
+const { choices, redirect = false } = Astro.props;
+---
+
+<div class="container choice" data-language-choice={redirect ? '' : undefined}>
+  {
+    LANGS.map((lang) => (
+      <section class="choice__item" lang={lang}>
+        <h1 class="h2">{choices[lang].heading}</h1>
+        <Button href={pagePath(lang, 'home')} hreflang={lang} large>
+          {choices[lang].link}
+        </Button>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .choice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-7);
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-9);
+  }
+
+  .choice__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1.5px solid var(--ink);
+  }
+
+  @media (max-width: 767px) {
+    .choice {
+      padding-top: var(--space-7);
+      padding-bottom: var(--space-8);
+    }
+  }
+</style>
