@@ -7,6 +7,18 @@ import { join, relative, sep } from 'node:path';
 import de from '../content/de.ts';
 import en from '../content/en.ts';
 import sw from '../content/sw.ts';
+import type { Value } from '../site.ts';
+
+/** A value of the operator that is still a placeholder: its field and its label. */
+export interface OpenPlaceholder {
+  field: string;
+  label: string;
+}
+
+/** The fields of `values` that are still placeholders, in their order (website D7). */
+export function openPlaceholders(_values: Record<string, Value>): OpenPlaceholder[] {
+  throw new Error('openPlaceholders: not implemented yet');
+}
 
 /** Every file below `dir`, as paths relative to `dir` with forward slashes. */
 export function filesBelow(dir: string): string[] {
