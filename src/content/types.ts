@@ -28,18 +28,64 @@ export interface Frame {
   };
 }
 
+/** Fixed numbers of entries, so both languages have the same items. */
+type Three<T> = [T, T, T];
+type Four<T> = [T, T, T, T];
+type Five<T> = [T, T, T, T, T];
+type Six<T> = [T, T, T, T, T, T];
+
+interface TitledText {
+  title: string;
+  text: string;
+}
+
+/** Texts of the start page (website D1, board 3 and 4), section by section. */
+export interface HomeText {
+  hero: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    primary: string;
+    secondary: string;
+  };
+  /** "What we hear from schools": the six reasons as a numbered list. */
+  reasons: { eyebrow: string; title: string; lead: string; items: Six<TitledText> };
+  fees: { eyebrow: string; title: string; text: string; points: Three<string> };
+  /** Attendance, exams, boarding. */
+  areas: Three<{ eyebrow: string; title: string; text: string }>;
+  offline: { eyebrow: string; title: string; text: string; points: Three<TitledText> };
+  roles: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    /** `other`: the name of the role in the other language. */
+    items: Six<{ role: string; other: string; text: string }>;
+  };
+  privacy: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    items: Four<{ strong: string; text: string }>;
+  };
+  start: { eyebrow: string; title: string; steps: Three<TitledText> };
+  faq: {
+    title: string;
+    /** `contact`: text of a link to the contact page after the answer. */
+    items: Five<{ question: string; answer: string; contact?: string }>;
+  };
+  cta: { title: string; primary: string; secondary: string };
+  /** Example data and descriptions of the drawn app screens (D9); labels come from @tsm/i18n. */
+  screens: {
+    school: string;
+    register: { label: string; stream: string };
+    fees: { label: string };
+  };
+}
+
 /** All texts of the website in English or Kiswahili; both files fulfil this type. */
 export interface SiteText extends SiteFrame {
   meta: Record<PageKey, PageMeta>;
-  home: {
-    hero: {
-      eyebrow: string;
-      title: string;
-      lead: string;
-      primary: string;
-      secondary: string;
-    };
-  };
+  home: HomeText;
 }
 
 /** The frame of the pages in English and Kiswahili, with the main navigation. */

@@ -1,0 +1,124 @@
+---
+/** Text next to a phone in real size (website D4, board: feature-row). The phone is the slot. */
+interface Props {
+  eyebrow: string;
+  title: string;
+  text: string;
+  points: string[];
+  id?: string;
+}
+const { eyebrow, title, text, points, id } = Astro.props;
+---
+
+<div class="feature-row">
+  <div class="feature-row__phone"><slot /></div>
+  <div class="feature-row__text">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="feature-row__title" id={id}>{title}</h2>
+    <p class="feature-row__lead">{text}</p>
+    <ul class="feature-row__points">
+      {
+        points.map((point) => (
+          <li>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12l5 5L20 7" />
+            </svg>
+            {point}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .feature-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 64px;
+  }
+
+  /* 414 + 360 px: phone and text stay side by side from about 890 px */
+  .feature-row__phone {
+    flex: 1 1 414px;
+    min-width: 0;
+  }
+
+  .feature-row__text {
+    display: flex;
+    flex: 1 1 360px;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .feature-row__title {
+    font-family: var(--font-head);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 46px;
+  }
+
+  .feature-row__lead {
+    color: var(--grey-700);
+    font-size: 18px;
+    line-height: 29px;
+  }
+
+  .feature-row__points {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  .feature-row__points li {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .feature-row__points svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--teal-700);
+  }
+
+  @media (max-width: 767px) {
+    /* nowrap: in a wrapping column the line would take the width of the phone (414 px) */
+    .feature-row {
+      flex-flow: column-reverse nowrap;
+      align-items: stretch;
+      gap: var(--space-6);
+    }
+
+    .feature-row__phone,
+    .feature-row__text {
+      flex: none;
+    }
+
+    .feature-row__title {
+      font-size: 32px;
+      line-height: 38px;
+    }
+
+    .feature-row__lead {
+      font-size: 17px;
+      line-height: 27px;
+    }
+  }
+</style>

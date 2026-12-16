@@ -1,0 +1,166 @@
+---
+/**
+ * The attendance register of a stream on the phone, without network (website D9, board: head of
+ * the start page). Labels from @tsm/i18n, names made up.
+ */
+import { appText, formatDate, weekday } from '../../app-text.ts';
+import { TEXTS } from '../../content/index.ts';
+import type { Lang } from '../../i18n.ts';
+import AppBar from './AppBar.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const screens = TEXTS[lang].home.screens;
+const DATE = '2026-10-12';
+const STATUSES = ['present', 'late', 'absent', 'excused'] as const;
+type Status = (typeof STATUSES)[number];
+const rows: [string, Status][] = [
+  ['Amani Mushi', 'present'],
+  ['Baraka Lyimo', 'late'],
+  ['Neema Joseph', 'absent'],
+  ['Zawadi Kimaro', 'present'],
+  ['Furaha Lyimo', 'present'],
+  ['Juma Mrema', 'excused'],
+];
+---
+
+<div class="offline-bar">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"></path>
+  </svg>
+  {appText(lang, 'common', 'connection.offline', { count: 2 })}
+</div>
+<AppBar school={screens.school} initials="NJ" />
+<div class="register">
+  <div class="register__title">{screens.register.stream}</div>
+  <div class="register__meta">
+    {
+      `${weekday(lang, DATE)} ${formatDate(DATE)} · ${appText(lang, 'register', 'students.count', { count: 31 })}`
+    }
+  </div>
+  <div class="register__list">
+    {
+      rows.map(([name, chosen]) => (
+        <div class="register__row">
+          <span class="register__name">{name}</span>
+          <span class="register__marks">
+            {STATUSES.map((status) => (
+              <span class:list={['mark', status === chosen && `mark--${status}`]}>
+                {appText(lang, 'attendance', `short.${status}`)}
+              </span>
+            ))}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .offline-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--ochre-700);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .register {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 16px;
+  }
+
+  .register__title {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 36px;
+  }
+
+  .register__meta {
+    color: var(--grey-600);
+  }
+
+  .register__list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--app-line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .register__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--app-line);
+  }
+
+  .register__row:last-child {
+    border-bottom: 0;
+  }
+
+  .register__name {
+    font-weight: 600;
+  }
+
+  .register__marks {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--grey-field);
+    border-radius: var(--radius);
+    color: var(--grey-600);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .mark--present,
+  .mark--late,
+  .mark--absent,
+  .mark--excused {
+    border-color: transparent;
+    color: var(--white);
+  }
+
+  .mark--present {
+    background: var(--status-present);
+  }
+
+  .mark--late {
+    background: var(--status-late);
+  }
+
+  .mark--absent {
+    background: var(--status-absent);
+  }
+
+  .mark--excused {
+    background: var(--grey-600);
+  }
+</style>

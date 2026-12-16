@@ -1,0 +1,60 @@
+---
+/** Top bar of the app inside a drawn phone: school logo and name, the user's initials. */
+interface Props {
+  school: string;
+  initials: string;
+}
+const { school, initials } = Astro.props;
+---
+
+<div class="app-bar">
+  <span class="app-bar__school">
+    <span class="app-bar__logo">{school.charAt(0)}</span>
+    <span>{school}</span>
+  </span>
+  <span class="app-bar__user">{initials}</span>
+</div>
+
+<style>
+  .app-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--app-line);
+    background: var(--white);
+  }
+
+  .app-bar__school {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+  }
+
+  .app-bar__logo,
+  .app-bar__user {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-weight: 700;
+  }
+
+  .app-bar__logo {
+    border-radius: var(--radius);
+    background: var(--teal-700);
+    color: var(--white);
+    font-size: 18px;
+  }
+
+  .app-bar__user {
+    border-radius: var(--radius-pill);
+    background: var(--teal-50);
+    color: var(--teal-700);
+    font-size: 14px;
+  }
+</style>

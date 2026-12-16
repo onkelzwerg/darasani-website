@@ -41,7 +41,8 @@ const hero = TEXTS[lang].home.hero;
 
   .hero__text {
     display: flex;
-    flex: 999 1 520px;
+    /* 360 px: text and phone stay side by side from about 870 px */
+    flex: 999 1 360px;
     flex-direction: column;
     gap: var(--space-5);
     min-width: 0;
@@ -64,8 +65,9 @@ const hero = TEXTS[lang].home.hero;
   }
 
   @media (max-width: 767px) {
+    /* nowrap: in a wrapping column the line would take the width of the phone (414 px) */
     .hero__inner {
-      flex-direction: column;
+      flex-flow: column nowrap;
       align-items: stretch;
       gap: 20px;
       padding-top: var(--space-7);

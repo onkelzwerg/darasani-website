@@ -1,0 +1,162 @@
+---
+/**
+ * The fee account of a child on the phone (website D9, board: fees). Labels from @tsm/i18n, the
+ * child and the amounts made up; the amounts add up (1,100,000 paid on two instalments of
+ * 650,000).
+ */
+import { appText, formatDate, formatTzs } from '../../app-text.ts';
+import { TEXTS } from '../../content/index.ts';
+import type { Lang } from '../../i18n.ts';
+import AppBar from './AppBar.astro';
+import StatusPill from './StatusPill.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const screens = TEXTS[lang].home.screens;
+const t = (key: string, values?: Record<string, string | number>) =>
+  appText(lang, 'finance', `fees.${key}`, values);
+const instalment = (no: number, due: string) =>
+  `${t('instalment', { no })} · ${t('due', { date: formatDate(due) })}`;
+const payments = [
+  { number: 'FP-2026-0002', method: 'cash', amount: 500_000 },
+  { number: 'FP-2026-0001', method: 'mpesa', amount: 600_000 },
+];
+---
+
+<AppBar school={screens.school} initials="BM" />
+<div class="fees">
+  <span class="fees__back">← {appText(lang, 'common', 'actions.back')}</span>
+  <div class="fees__child">
+    <span class="fees__name">Amani Mushi</span>
+    <StatusPill tone="present">{appText(lang, 'register', 'status.enrolled')}</StatusPill>
+  </div>
+  <div class="fees__card">
+    <div class="fees__heading">{t('title')}</div>
+    <div class="fees__balance">
+      <span>{t('balance')}</span>
+      <strong>{formatTzs(850_000)}</strong>
+    </div>
+    <span class="fees__action">{t('recordPayment')}</span>
+    <div class="fees__instalment">
+      <strong>{instalment(1, '2026-01-31')}</strong>
+      <span class="fees__pills"><StatusPill tone="present">{t('state.paid')}</StatusPill></span>
+    </div>
+    <div class="fees__instalment">
+      <strong>{instalment(2, '2026-05-31')}</strong>
+      <span class="fees__pills">
+        <StatusPill tone="late">{t('state.partial')}</StatusPill>
+        <StatusPill tone="absent">{t('overdue')}</StatusPill>
+      </span>
+      <span class="fees__muted">
+        {t('paid', { amount: formatTzs(450_000) })} · {
+          t('openAmount', { amount: formatTzs(200_000) })
+        }
+      </span>
+    </div>
+    <div class="fees__heading fees__heading--small">{t('payments')}</div>
+    {
+      payments.map((payment) => (
+        <div class="fees__payment">
+          <span class="fees__link">
+            {payment.number} · {appText(lang, 'finance', `payments.method.${payment.method}`)}
+          </span>
+          <span>{formatTzs(payment.amount)}</span>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .fees {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .fees__back,
+  .fees__link {
+    color: var(--teal-700);
+    font-weight: 600;
+  }
+
+  .fees__child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .fees__name {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 32px;
+  }
+
+  .fees__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--app-line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .fees__heading {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .fees__heading--small {
+    font-size: 15px;
+  }
+
+  .fees__balance,
+  .fees__payment {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .fees__balance span {
+    font-weight: 600;
+  }
+
+  .fees__balance strong {
+    font-size: 17px;
+  }
+
+  .fees__action {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius);
+    background: var(--teal-50);
+    color: var(--teal-700);
+    font-weight: 700;
+  }
+
+  .fees__instalment {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--app-line);
+    border-radius: var(--radius);
+  }
+
+  .fees__pills {
+    display: flex;
+    gap: 6px;
+  }
+
+  .fees__muted {
+    color: var(--grey-600);
+    font-size: 14px;
+  }
+</style>

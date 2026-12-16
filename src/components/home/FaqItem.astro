@@ -1,0 +1,62 @@
+---
+/** A question that opens without JavaScript (website D10: details/summary). */
+interface Props {
+  question: string;
+  open?: boolean;
+}
+const { question, open = false } = Astro.props;
+---
+
+<details class="faq-item" open={open}>
+  <summary>
+    <span>{question}</span>
+    <span class="faq-item__sign" aria-hidden="true"></span>
+  </summary>
+  <div class="faq-item__answer"><slot /></div>
+</details>
+
+<style>
+  .faq-item {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 44px;
+    padding: 20px 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 26px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__sign::before {
+    content: '+';
+    color: var(--teal-700);
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .faq-item[open] .faq-item__sign::before {
+    content: '–';
+  }
+
+  .faq-item__answer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-bottom: 20px;
+    color: var(--grey-700);
+    font-size: 17px;
+    line-height: 27px;
+  }
+</style>

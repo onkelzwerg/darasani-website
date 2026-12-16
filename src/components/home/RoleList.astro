@@ -1,0 +1,62 @@
+---
+/** Roles as a list (website D4, board: role-list), instead of icon cards. */
+interface Props {
+  items: { role: string; other: string; text: string }[];
+  /** Language of the role names in `other`. */
+  otherLang: string;
+}
+const { items, otherLang } = Astro.props;
+---
+
+<dl class="roles">
+  {
+    items.map((item) => (
+      <div class="roles__row">
+        <dt>
+          {item.role}
+          <span class="roles__other" lang={otherLang}>
+            {item.other}
+          </span>
+        </dt>
+        <dd>{item.text}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .roles {
+    display: flex;
+    flex-direction: column;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .roles__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .roles dt {
+    flex: 0 0 200px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  .roles__other {
+    display: block;
+    color: var(--grey-600);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .roles dd {
+    flex: 1 1 280px;
+    color: var(--grey-700);
+    font-size: 16px;
+    line-height: 25px;
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+/** "What we hear from schools" (website D1): the reasons as a numbered list, no icon cards. */
+interface Props {
+  items: { title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="reasons">
+  {
+    items.map((item, index) => (
+      <li>
+        <span class="reasons__no" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <strong>{item.title}</strong>
+        <span class="reasons__text">{item.text}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    column-gap: 40px;
+    margin: 0;
+    padding: 0;
+    border-top: 1.5px solid var(--ink);
+    list-style: none;
+  }
+
+  .reasons li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .reasons__no {
+    color: var(--ochre-700);
+    font-family: var(--font-head);
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .reasons strong {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .reasons__text {
+    color: var(--grey-700);
+    font-size: 16px;
+    line-height: 25px;
+  }
+</style>

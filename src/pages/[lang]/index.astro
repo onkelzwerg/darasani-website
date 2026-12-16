@@ -1,14 +1,379 @@
 ---
+/**
+ * The start page (website D1, board 3 and 4): head with the register on a phone, reasons, fees
+ * with a phone, attendance, exams and boarding, the offline band, roles, data protection, how to
+ * start, questions and the call to contact.
+ */
+import Button from '../../components/Button.astro';
+import PhoneFrame from '../../components/PhoneFrame.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Band from '../../components/home/Band.astro';
+import FaqItem from '../../components/home/FaqItem.astro';
+import FeatureRow from '../../components/home/FeatureRow.astro';
 import Hero from '../../components/home/Hero.astro';
+import ReasonList from '../../components/home/ReasonList.astro';
+import RoleList from '../../components/home/RoleList.astro';
+import FeeScreen from '../../components/screens/FeeScreen.astro';
+import RegisterScreen from '../../components/screens/RegisterScreen.astro';
 import { TEXTS } from '../../content/index.ts';
 import Page from '../../layouts/Page.astro';
-import { alternatesOf, langPaths, type Lang } from '../../i18n.ts';
+import { DOCS_URL, alternatesOf, langPaths, pagePath, type Lang } from '../../i18n.ts';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const text = TEXTS[lang];
+const home = text.home;
+const contact = pagePath(lang, 'contact');
 ---
 
 <Page lang={lang} meta={text.meta.home} alternates={alternatesOf('home')}>
-  <Hero lang={lang} />
+  <Hero lang={lang}>
+    <PhoneFrame variant="hero" label={home.screens.register.label}>
+      <RegisterScreen lang={lang} />
+    </PhoneFrame>
+  </Hero>
+
+  <section class="container section split" aria-labelledby="why-title">
+    <div class="split__head">
+      <SectionHead
+        id="why-title"
+        eyebrow={home.reasons.eyebrow}
+        title={home.reasons.title}
+        lead={home.reasons.lead}
+      />
+    </div>
+    <div class="split__body"><ReasonList items={home.reasons.items} /></div>
+  </section>
+
+  <section class="ruled-top" id="features" aria-labelledby="features-title">
+    <div class="container section section--tight">
+      <FeatureRow
+        id="features-title"
+        eyebrow={home.fees.eyebrow}
+        title={home.fees.title}
+        text={home.fees.text}
+        points={home.fees.points}
+      >
+        <PhoneFrame label={home.screens.fees.label}>
+          <FeeScreen lang={lang} />
+        </PhoneFrame>
+      </FeatureRow>
+    </div>
+  </section>
+
+  <section class="container areas" aria-label={text.header.nav.features}>
+    {
+      home.areas.map((area) => (
+        <div class="areas__item">
+          <p class="eyebrow">{area.eyebrow}</p>
+          <h3 class="h3">{area.title}</h3>
+          <p class="areas__text">{area.text}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <Band
+    id="offline"
+    eyebrow={home.offline.eyebrow}
+    title={home.offline.title}
+    text={home.offline.text}
+    points={home.offline.points}
+  />
+
+  <section class="container section split" id="roles" aria-labelledby="roles-title">
+    <div class="split__head">
+      <SectionHead
+        id="roles-title"
+        eyebrow={home.roles.eyebrow}
+        title={home.roles.title}
+        lead={home.roles.lead}
+      />
+    </div>
+    <div class="split__body">
+      <RoleList items={home.roles.items} otherLang={lang === 'en' ? 'sw' : 'en'} />
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="container section section--tight privacy__inner">
+      <SectionHead
+        id="privacy-title"
+        eyebrow={home.privacy.eyebrow}
+        title={home.privacy.title}
+        lead={home.privacy.lead}
+      />
+      <ul class="privacy__list">
+        {
+          home.privacy.items.map((item) => (
+            <li>
+              <strong>{item.strong}</strong> {item.text}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section start" aria-labelledby="start-title">
+    <SectionHead id="start-title" eyebrow={home.start.eyebrow} title={home.start.title} />
+    <ol class="start__steps">
+      {
+        home.start.steps.map((step, index) => (
+          <li>
+            <span class="start__no" aria-hidden="true">
+              {index + 1}
+            </span>
+            <strong>{step.title}</strong>
+            <span>{step.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container section section--last split" id="faq" aria-labelledby="faq-title">
+    <h2 class="h2 split__head" id="faq-title">{home.faq.title}</h2>
+    <div class="split__body faq">
+      {
+        home.faq.items.map((item, index) => (
+          <FaqItem question={item.question} open={index === 0}>
+            <p>{item.answer}</p>
+            {item.contact && (
+              <Button href={contact} variant="text">
+                {item.contact}
+              </Button>
+            )}
+          </FaqItem>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container cta__inner">
+      <h2 class="cta__title" id="cta-title">{home.cta.title}</h2>
+      <div class="cta__actions">
+        <Button href={contact} large>{home.cta.primary}</Button>
+        <Button href={DOCS_URL[lang]} variant="text">{home.cta.secondary}</Button>
+      </div>
+    </div>
+  </section>
 </Page>
+
+<style>
+  .section {
+    padding-top: var(--space-9);
+    padding-bottom: 96px;
+  }
+
+  .section--tight {
+    padding-top: 96px;
+  }
+
+  .section--last {
+    padding-top: 0;
+    padding-bottom: var(--space-9);
+  }
+
+  /* Text on the left, list on the right; one column on the phone */
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-7);
+  }
+
+  .split__head {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .split__body {
+    flex: 999 1 560px;
+    min-width: 0;
+  }
+
+  .ruled-top {
+    border-top: 1px solid var(--rule);
+  }
+
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    padding-bottom: var(--space-9);
+  }
+
+  .areas__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .areas__text {
+    color: var(--grey-700);
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .privacy {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--white);
+  }
+
+  .privacy__inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-7);
+  }
+
+  .privacy__list {
+    margin: 0;
+    padding: 0;
+    border-top: 1.5px solid var(--ink);
+    list-style: none;
+  }
+
+  .privacy__list li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .start {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .start :global(.section-head) {
+    max-width: 640px;
+  }
+
+  .start__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin: 0;
+    padding: 0;
+    border-top: 1.5px solid var(--ink);
+    list-style: none;
+  }
+
+  .start__steps li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-5) var(--space-5) 0;
+    color: var(--grey-700);
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .start__steps li + li {
+    padding-left: var(--space-5);
+    border-left: 1px solid var(--rule);
+  }
+
+  .start__steps strong {
+    color: var(--ink);
+    font-size: 19px;
+  }
+
+  .start__no {
+    color: var(--teal-700);
+    font-family: var(--font-head);
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .faq {
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .cta {
+    border-top: 1px solid var(--teal-100);
+    background: var(--teal-50);
+  }
+
+  .cta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .cta__title {
+    max-width: 640px;
+    font-family: var(--font-head);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 46px;
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  @media (max-width: 767px) {
+    .section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+
+    .section--last {
+      padding-top: 0;
+    }
+
+    .split {
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .split__head,
+    .split__body {
+      flex: none;
+    }
+
+    .areas {
+      gap: 0;
+      padding-bottom: 64px;
+    }
+
+    .areas__item {
+      padding: 20px 0;
+    }
+
+    .start__steps li,
+    .start__steps li + li {
+      padding: 20px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cta__inner {
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+
+    .cta__title {
+      font-size: 30px;
+      line-height: 36px;
+    }
+
+    .cta__actions {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+  }
+</style>

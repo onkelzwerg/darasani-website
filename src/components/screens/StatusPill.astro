@@ -1,0 +1,41 @@
+---
+/** A status pill of the app (status colours of apps/web/src/theme/status.ts). */
+interface Props {
+  tone: 'present' | 'late' | 'absent' | 'open';
+}
+const { tone } = Astro.props;
+---
+
+<span class:list={['pill', `pill--${tone}`]}><slot /></span>
+
+<style>
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+
+  .pill--present {
+    background: var(--status-present-bg);
+    color: var(--status-present);
+  }
+
+  .pill--late {
+    background: var(--status-late-bg);
+    color: var(--status-late);
+  }
+
+  .pill--absent {
+    background: var(--status-absent-bg);
+    color: var(--status-absent);
+  }
+
+  .pill--open {
+    background: var(--status-open-bg);
+    color: var(--status-open);
+  }
+</style>

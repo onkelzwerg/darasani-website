@@ -84,13 +84,23 @@ const { variant = 'feature', label } = Astro.props;
   }
 
   @media (max-width: 767px) {
+    /*
+     * The screen starts at the left edge of the page: at 390 px the frame is cut on both sides
+     * as on the board, on narrower phones the screen is cut on the right, where it matters least.
+     */
     .phone-window {
+      justify-content: flex-start;
       margin-inline: calc(-1 * var(--margin));
       border-radius: 0;
     }
 
+    .phone {
+      margin-left: -12px;
+    }
+
     .phone-window--hero {
       flex: none;
+      align-self: stretch;
       height: 470px;
       margin-top: var(--space-3);
     }
