@@ -31,6 +31,8 @@ export const operator = {
   phone: placeholder('Telefonnummer'),
   /** Digits only with country code, for https://wa.me/<number> */
   whatsapp: placeholder('WhatsApp-Nummer'),
+  /** Working days until the operator answers a request, as a number */
+  replyDays: placeholder('Antwortzeit in Werktagen'),
   register: placeholder('Registergericht und Registernummer, falls vorhanden'),
   vatId: placeholder('USt-IdNr., falls vorhanden'),
   /** Responsible for the content according to § 18 (2) MStV */
@@ -44,3 +46,22 @@ export type OperatorField = keyof typeof operator;
 
 /** Name of the operator for the footer. */
 export const operatorName = (): string => show(operator.name);
+
+/** Text and address of a contact link; a placeholder stays visible in both. */
+export interface ContactLink {
+  text: string;
+  href: string;
+}
+
+const digits = (value: Value, keepPlus: boolean): string =>
+  isPlaceholder(value) ? show(value) : value.replace(keepPlus ? /[^+\d]/g : /\D/g, '');
+
+/** Email, phone and WhatsApp of the operator as links (D5); they work without JavaScript. */
+export const contactLinks = (): Record<'email' | 'phone' | 'whatsapp', ContactLink> => ({
+  email: { text: show(operator.email), href: `mailto:${show(operator.email)}` },
+  phone: { text: show(operator.phone), href: `tel:${digits(operator.phone, true)}` },
+  whatsapp: {
+    text: show(operator.whatsapp),
+    href: `https://wa.me/${digits(operator.whatsapp, false)}`,
+  },
+});

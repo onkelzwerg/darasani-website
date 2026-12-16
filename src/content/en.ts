@@ -253,6 +253,48 @@ const en = {
       },
     },
   },
+  contact: {
+    title: 'Talk to us.',
+    lead: 'Tell us about your school. We show you darasani with demo data and answer your questions, in English or Kiswahili.',
+    details: {
+      email: 'Email',
+      phone: 'Phone',
+      whatsapp: 'WhatsApp',
+      whatsappLink: 'Write on WhatsApp',
+      reply: 'We reply',
+      replyTime: (days) => `within ${days} working days`,
+    },
+    form: {
+      label: 'Contact form',
+      name: 'Your name',
+      role: 'Your role',
+      roleNone: 'Please choose',
+      roles: ['Director', 'Head teacher', 'Bursar', 'Other'],
+      school: 'School or organisation',
+      phone: 'Phone or WhatsApp',
+      email: 'Email',
+      optional: '(optional)',
+      message: 'Message',
+      consent: 'I agree that darasani uses my details to answer my request.',
+      privacyLink: 'Privacy policy',
+      submit: 'Send message',
+      honeypot: 'Leave this field empty',
+    },
+    errors: {
+      name: 'Please enter your name.',
+      school: 'Please enter your school or organisation.',
+      phone: 'Please enter a phone or WhatsApp number.',
+      email: 'Please enter a valid email address, or leave the field empty.',
+      message: 'Please write a message.',
+      consent: 'Please agree so that we can answer your request.',
+    },
+    done: {
+      title: 'Your email is ready.',
+      before: 'Your email program should open with your message. If it does not, ',
+      link: 'open the prepared email',
+      after: ' or write to us directly.',
+    },
+  },
 } satisfies SiteText;
 
 export default en;

@@ -257,6 +257,48 @@ const sw = {
       },
     },
   },
+  contact: {
+    title: 'Zungumza nasi.',
+    lead: 'Tueleze kuhusu shule yako. Tutakuonyesha darasani kwa taarifa za mfano na kujibu maswali yako, kwa Kiswahili au Kiingereza.',
+    details: {
+      email: 'Barua pepe',
+      phone: 'Simu',
+      whatsapp: 'WhatsApp',
+      whatsappLink: 'Andika kwenye WhatsApp',
+      reply: 'Tunajibu',
+      replyTime: (days) => `ndani ya siku ${days} za kazi`,
+    },
+    form: {
+      label: 'Fomu ya mawasiliano',
+      name: 'Jina lako',
+      role: 'Nafasi yako',
+      roleNone: 'Tafadhali chagua',
+      roles: ['Mkurugenzi', 'Mwalimu mkuu', 'Mhasibu', 'Nyingine'],
+      school: 'Shule au taasisi',
+      phone: 'Simu au WhatsApp',
+      email: 'Barua pepe',
+      optional: '(si lazima)',
+      message: 'Ujumbe',
+      consent: 'Ninakubali darasani itumie taarifa zangu kujibu ombi langu.',
+      privacyLink: 'Sera ya faragha',
+      submit: 'Tuma ujumbe',
+      honeypot: 'Acha sehemu hii wazi',
+    },
+    errors: {
+      name: 'Tafadhali andika jina lako.',
+      school: 'Tafadhali andika shule au taasisi yako.',
+      phone: 'Tafadhali andika namba ya simu au WhatsApp.',
+      email: 'Tafadhali andika barua pepe sahihi, au iache wazi.',
+      message: 'Tafadhali andika ujumbe.',
+      consent: 'Tafadhali kubali ili tuweze kujibu ombi lako.',
+    },
+    done: {
+      title: 'Barua pepe yako iko tayari.',
+      before: 'Programu yako ya barua pepe inapaswa kufunguka na ujumbe wako. Isipofunguka, ',
+      link: 'fungua barua pepe iliyoandaliwa',
+      after: ' au tuandikie moja kwa moja.',
+    },
+  },
 } satisfies SiteText;
 
 export default sw;

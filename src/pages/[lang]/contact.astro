@@ -1,15 +1,128 @@
 ---
+/** The contact page (website D5, board: contact): details as links, and the form. */
+import ContactForm from '../../components/ContactForm.astro';
+import SectionHead from '../../components/SectionHead.astro';
 import { TEXTS } from '../../content/index.ts';
 import Page from '../../layouts/Page.astro';
 import { alternatesOf, langPaths, type Lang } from '../../i18n.ts';
+import { contactLinks, operator, show } from '../../site.ts';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
-const meta = TEXTS[lang].meta.contact;
+const text = TEXTS[lang];
+const { details } = text.contact;
+const links = contactLinks();
 ---
 
-<Page lang={lang} meta={meta} alternates={alternatesOf('contact')}>
-  <div class="container">
-    <h1 class="h2">{meta.title}</h1>
-  </div>
+<Page lang={lang} meta={text.meta.contact} alternates={alternatesOf('contact')}>
+  <section class="container contact" aria-labelledby="contact-title">
+    <div class="contact__intro">
+      <SectionHead as="h1" id="contact-title" title={text.contact.title} lead={text.contact.lead} />
+      <dl class="contact__details">
+        <div>
+          <dt>{details.email}</dt>
+          <dd><a href={links.email.href}>{links.email.text}</a></dd>
+        </div>
+        <div>
+          <dt>{details.phone}</dt>
+          <dd><a href={links.phone.href}>{links.phone.text}</a></dd>
+        </div>
+        <div>
+          <dt>{details.whatsapp}</dt>
+          <dd>
+            <a href={links.whatsapp.href}>{details.whatsappLink}</a>
+            <span class="contact__number">{links.whatsapp.text}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>{details.reply}</dt>
+          <dd>{details.replyTime(show(operator.replyDays))}</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="contact__form">
+      <ContactForm lang={lang} />
+    </div>
+  </section>
 </Page>
+
+<style>
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-7) 64px;
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-9);
+  }
+
+  .contact__intro {
+    display: flex;
+    flex: 1 1 340px;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+
+  .contact__form {
+    flex: 1 1 480px;
+    min-width: 0;
+  }
+
+  .contact__details {
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .contact__details div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .contact__details dt {
+    flex: 0 0 140px;
+    color: var(--grey-600);
+    font-size: 15px;
+  }
+
+  .contact__details dd {
+    display: flex;
+    flex: 1 1 200px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-3);
+    min-width: 0;
+    font-weight: 600;
+  }
+
+  .contact__details a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--teal-700);
+    overflow-wrap: anywhere;
+  }
+
+  .contact__number {
+    color: var(--grey-600);
+    font-weight: 400;
+  }
+
+  @media (max-width: 767px) {
+    .contact {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      padding-top: var(--space-7);
+      padding-bottom: 64px;
+    }
+
+    .contact__intro,
+    .contact__form {
+      flex: none;
+    }
+  }
+</style>

@@ -1,0 +1,233 @@
+---
+/**
+ * The contact form (website D5, D10). Hidden until the script runs, because without it the form
+ * cannot send anything; the contact links work without it. Errors are text at the field, linked
+ * by the script with aria-describedby. With PUBLIC_CONTACT_ENDPOINT set at build time, the form
+ * posts there instead of preparing an email (stage 2, own change).
+ */
+import { TEXTS } from '../content/index.ts';
+import { pagePath, type Lang } from '../i18n.ts';
+import { contactLinks } from '../site.ts';
+import Button from './Button.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { form, errors, done } = TEXTS[lang].contact;
+const endpoint: string | undefined = import.meta.env.PUBLIC_CONTACT_ENDPOINT || undefined;
+const id = (name: string) => `contact-${name}`;
+---
+
+<form
+  class="contact-form"
+  aria-label={form.label}
+  novalidate
+  hidden
+  data-contact-form
+  data-to={contactLinks().email.text}
+  action={endpoint}
+  method={endpoint ? 'post' : undefined}
+  data-endpoint={endpoint}
+>
+  <div class="field">
+    <label for={id('name')}>{form.name}</label>
+    <input id={id('name')} name="name" type="text" autocomplete="name" required />
+    <p class="field__error" id={`${id('name')}-error`} hidden>{errors.name}</p>
+  </div>
+
+  <div class="field">
+    <label for={id('role')}>{form.role} <span class="field__optional">{form.optional}</span></label>
+    <select id={id('role')} name="role" autocomplete="organization-title">
+      <option value="">{form.roleNone}</option>
+      {form.roles.map((role) => <option value={role}>{role}</option>)}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for={id('school')}>{form.school}</label>
+    <input id={id('school')} name="school" type="text" autocomplete="organization" required />
+    <p class="field__error" id={`${id('school')}-error`} hidden>{errors.school}</p>
+  </div>
+
+  <div class="field">
+    <label for={id('phone')}>{form.phone}</label>
+    <input id={id('phone')} name="phone" type="tel" autocomplete="tel" required />
+    <p class="field__error" id={`${id('phone')}-error`} hidden>{errors.phone}</p>
+  </div>
+
+  <div class="field">
+    <label for={id('email')}>{form.email} <span class="field__optional">{form.optional}</span></label>
+    <input id={id('email')} name="email" type="email" autocomplete="email" />
+    <p class="field__error" id={`${id('email')}-error`} hidden>{errors.email}</p>
+  </div>
+
+  <div class="field">
+    <label for={id('message')}>{form.message}</label>
+    <textarea id={id('message')} name="message" rows="5" required></textarea>
+    <p class="field__error" id={`${id('message')}-error`} hidden>{errors.message}</p>
+  </div>
+
+  <!-- Against spam: out of sight and out of the tab order; only bots fill it in -->
+  <div class="contact-form__trap" aria-hidden="true">
+    <label for={id('website')}>{form.honeypot}</label>
+    <input id={id('website')} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="field">
+    <label class="consent" for={id('consent')}>
+      <input id={id('consent')} name="consent" type="checkbox" required />
+      <span>{form.consent}</span>
+    </label>
+    <p class="field__error" id={`${id('consent')}-error`} hidden>{errors.consent}</p>
+    <Button href={pagePath(lang, 'privacy')} variant="text">{form.privacyLink}</Button>
+  </div>
+
+  <Button type="submit" large full>{form.submit}</Button>
+
+  <div class="contact-done" role="status" tabindex="-1" hidden data-contact-done>
+    <p><strong>{done.title}</strong></p>
+    <p>{done.before}<a href="#" data-contact-mailto>{done.link}</a>{done.after}</p>
+  </div>
+</form>
+
+<style>
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .contact-form[hidden] {
+    display: none;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .field > label {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .field__optional {
+    color: var(--grey-600);
+    font-weight: 400;
+  }
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    min-height: var(--control);
+    padding: 11px 14px;
+    border: 1px solid var(--grey-field);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--error);
+    box-shadow: inset 0 0 0 1px var(--error);
+  }
+
+  .field__error {
+    color: var(--error);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .field__error::before {
+    content: '! ';
+  }
+
+  .field .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: 10px 0;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  /*
+   * The checkbox is a 44 × 44 px target (D10): a 24 px square inside a transparent 10 px border,
+   * laid out like 24 px through the negative margin.
+   */
+  .consent input {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: -10px;
+    border: 10px solid transparent;
+    border-radius: 14px;
+    background: var(--white) padding-box;
+    box-shadow: inset 0 0 0 1.5px var(--grey-field);
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .consent input:checked {
+    background: var(--teal-700) url('/check.svg') center / 18px no-repeat padding-box;
+    box-shadow: none;
+  }
+
+  .consent input[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 2px var(--error);
+  }
+
+  .consent span {
+    padding-left: 10px;
+  }
+
+  .field :global(.btn--text) {
+    align-self: flex-start;
+  }
+
+  /* Off the page to the left, in normal size (a negative offset adds no scrolling) */
+  .contact-form__trap {
+    position: absolute;
+    left: -10000px;
+    width: 300px;
+  }
+
+  .contact-done {
+    padding: var(--space-4);
+    border-left: 4px solid var(--teal-700);
+    background: var(--teal-50);
+  }
+
+  .contact-done[hidden] {
+    display: none;
+  }
+
+  .contact-done a {
+    color: var(--teal-700);
+    font-weight: 600;
+  }
+
+  @media (max-width: 767px) {
+    .contact-form {
+      padding: 20px;
+    }
+  }
+</style>

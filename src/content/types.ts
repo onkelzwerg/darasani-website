@@ -82,10 +82,60 @@ export interface HomeText {
   };
 }
 
+/** Texts of the contact page (website D5, board: contact). */
+export interface ContactText {
+  title: string;
+  lead: string;
+  details: {
+    email: string;
+    phone: string;
+    whatsapp: string;
+    /** "Write on WhatsApp": text of the WhatsApp link. */
+    whatsappLink: string;
+    reply: string;
+    /** `days`: the number of working days from src/site.ts. */
+    replyTime: (days: string) => string;
+  };
+  form: {
+    /** Accessible name of the form. */
+    label: string;
+    name: string;
+    role: string;
+    roleNone: string;
+    roles: Four<string>;
+    school: string;
+    phone: string;
+    email: string;
+    optional: string;
+    message: string;
+    consent: string;
+    privacyLink: string;
+    submit: string;
+    /** Label of the hidden field against spam; only bots fill it. */
+    honeypot: string;
+  };
+  errors: {
+    name: string;
+    school: string;
+    phone: string;
+    email: string;
+    message: string;
+    consent: string;
+  };
+  done: {
+    title: string;
+    /** Text before and after the link to the prepared email. */
+    before: string;
+    link: string;
+    after: string;
+  };
+}
+
 /** All texts of the website in English or Kiswahili; both files fulfil this type. */
 export interface SiteText extends SiteFrame {
   meta: Record<PageKey, PageMeta>;
   home: HomeText;
+  contact: ContactText;
 }
 
 /** The frame of the pages in English and Kiswahili, with the main navigation. */
