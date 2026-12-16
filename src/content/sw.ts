@@ -1,4 +1,4 @@
-import type { SiteFrame } from './types.ts';
+import type { SiteText } from './types.ts';
 
 const sw = {
   // Not yet read by a person with Kiswahili as working language (website D3).
@@ -27,6 +27,36 @@ const sw = {
     legalNotice: 'Taarifa za kisheria',
     privacy: 'Sera ya faragha',
   },
-} satisfies SiteFrame;
+  meta: {
+    home: {
+      title: 'darasani – Usimamizi wa shule kwa Tanzania',
+      description:
+        'Wanafunzi, mahudhurio, ada, mitihani na bweni mahali pamoja, kwa Kiswahili na Kiingereza. Inafanya kazi kwenye simu ambazo shule tayari inazo, hata mtandao ukikatika.',
+    },
+    contact: {
+      title: 'Mawasiliano – darasani',
+      description:
+        'Tueleze kuhusu shule yako. Tutakuonyesha darasani na kujibu maswali yako, kwa Kiswahili au Kiingereza.',
+    },
+    legalNotice: {
+      title: 'Taarifa za kisheria – darasani',
+      description: 'Nani anatoa tovuti hii, na jinsi ya kuwasiliana naye.',
+    },
+    privacy: {
+      title: 'Sera ya faragha – darasani',
+      description:
+        'Jinsi tovuti hii inavyoshughulikia taarifa binafsi: hakuna vidakuzi, hakuna ufuatiliaji, hakuna kinachopakiwa kutoka seva nyingine.',
+    },
+  },
+  home: {
+    hero: {
+      eyebrow: 'Usimamizi wa shule kwa Tanzania',
+      title: 'Endesha shule yako kwa simu. Hata mtandao ukikatika.',
+      lead: 'Wanafunzi, mahudhurio, ada, mitihani na bweni mahali pamoja, kwa Kiswahili na Kiingereza. Imejengwa pamoja na shule ya kwanza inayoitumia nchini Tanzania.',
+      primary: 'Omba maonyesho',
+      secondary: 'Ona inavyofanya kazi',
+    },
+  },
+} satisfies SiteText;
 
 export default sw;

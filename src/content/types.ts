@@ -2,6 +2,7 @@
  * Texts of the website (website D3). English and Kiswahili fulfil the same type, so a missing
  * text fails the typecheck. German exists only for the frame of the legal texts.
  */
+import type { PageKey } from '../i18n.ts';
 
 /** Title and description of one page, in the language of the page. */
 export interface PageMeta {
@@ -24,6 +25,20 @@ export interface Frame {
     navLabel: string;
     legalNotice: string;
     privacy: string;
+  };
+}
+
+/** All texts of the website in English or Kiswahili; both files fulfil this type. */
+export interface SiteText extends SiteFrame {
+  meta: Record<PageKey, PageMeta>;
+  home: {
+    hero: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      primary: string;
+      secondary: string;
+    };
   };
 }
 

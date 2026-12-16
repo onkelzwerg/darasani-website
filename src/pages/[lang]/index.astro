@@ -1,14 +1,14 @@
 ---
-import PhoneFrame from '../../components/PhoneFrame.astro';
+import Hero from '../../components/home/Hero.astro';
+import { TEXTS } from '../../content/index.ts';
 import Page from '../../layouts/Page.astro';
 import { alternatesOf, langPaths, type Lang } from '../../i18n.ts';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
+const text = TEXTS[lang];
 ---
 
-<Page lang={lang} meta={{ title: 'darasani', description: '' }} alternates={alternatesOf('home')}>
-  <div class="container">
-    <PhoneFrame label="darasani" />
-  </div>
+<Page lang={lang} meta={text.meta.home} alternates={alternatesOf('home')}>
+  <Hero lang={lang} />
 </Page>

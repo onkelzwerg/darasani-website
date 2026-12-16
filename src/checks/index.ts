@@ -2,13 +2,57 @@
  * Checks of the build output (website D3, D7, D8). Pure functions over the folder dist/, used by
  * the integration in ./integration.ts after every build and by the tests.
  */
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+import de from '../content/de.ts';
+import en from '../content/en.ts';
+import sw from '../content/sw.ts';
+
+/** Every file below `dir`, as paths relative to `dir` with forward slashes. */
+export function filesBelow(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  const result: string[] = [];
+  const walk = (current: string) => {
+    for (const name of readdirSync(current)) {
+      const path = join(current, name);
+      if (statSync(path).isDirectory()) walk(path);
+      else result.push(relative(dir, path).split(sep).join('/'));
+    }
+  };
+  walk(dir);
+  return result.sort();
+}
+
+/** Paths of the pages below one language folder, e.g. `/en/contact/`. */
+function pagesOf(dist: string, lang: string): Set<string> {
+  return new Set(
+    filesBelow(join(dist, lang))
+      .filter((file) => file === 'index.html' || file.endsWith('/index.html'))
+      .map((file) => file.slice(0, -'index.html'.length)),
+  );
+}
 
 /** Pages under /en/ without a page under /sw/ at the same path, and the other way round. */
-export function missingTranslations(_dist: string): string[] {
-  return [];
+export function missingTranslations(dist: string): string[] {
+  const pages = { en: pagesOf(dist, 'en'), sw: pagesOf(dist, 'sw') };
+  const missing: string[] = [];
+  for (const [lang, other] of [
+    ['sw', 'en'],
+    ['en', 'sw'],
+  ] as const) {
+    for (const path of pages[other]) if (!pages[lang].has(path)) missing.push(`/${lang}/${path}`);
+  }
+  return missing.sort();
 }
+
+/** Files of the website with texts and whether someone has read them (D3). */
+const TEXT_FILES: { file: string; reviewed: boolean }[] = [
+  { file: 'src/content/en.ts', reviewed: en.reviewed },
+  { file: 'src/content/sw.ts', reviewed: sw.reviewed },
+  { file: 'src/content/de.ts', reviewed: de.reviewed },
+];
 
 /** Kiswahili texts nobody with Kiswahili as working language has read yet, as file paths. */
 export function unreviewedTexts(): string[] {
-  return [];
+  return TEXT_FILES.filter((text) => !text.reviewed).map((text) => text.file);
 }

@@ -1,0 +1,90 @@
+---
+/** Head of the start page (website D1, board): ruled paper, claim and the register on a phone. */
+import { TEXTS } from '../../content/index.ts';
+import { pagePath, type Lang } from '../../i18n.ts';
+import Button from '../Button.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const hero = TEXTS[lang].home.hero;
+---
+
+<section class="hero ruled">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 class="display">{hero.title}</h1>
+      <p class="lead">{hero.lead}</p>
+      <div class="hero__actions">
+        <Button href={pagePath(lang, 'contact')} large>{hero.primary}</Button>
+        <Button href="#features" variant="secondary" large>{hero.secondary}</Button>
+      </div>
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .hero {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-7);
+    padding-top: 88px;
+  }
+
+  .hero__text {
+    display: flex;
+    flex: 999 1 520px;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+    padding-bottom: 96px;
+  }
+
+  .hero__text .display {
+    max-width: 680px;
+  }
+
+  .hero__text .lead {
+    max-width: 600px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding-top: var(--space-2);
+  }
+
+  @media (max-width: 767px) {
+    .hero__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+      padding-top: var(--space-7);
+    }
+
+    .hero__text {
+      flex: none;
+      gap: 20px;
+      padding-bottom: 0;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      gap: var(--space-3);
+      padding-top: 0;
+    }
+
+    .hero__actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>
