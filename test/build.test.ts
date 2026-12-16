@@ -43,6 +43,53 @@ describe('Website auf Englisch und Kiswahili', () => {
   });
 });
 
+describe('Keine Preisangaben', () => {
+  /** The FAQ entry whose question is `question`: the whole <details> element. */
+  const faq = (html: string, question: string) =>
+    [...html.matchAll(/<details[\s\S]*?<\/details>/g)]
+      .map((m) => m[0])
+      .find((details) => details.includes(question));
+
+  it.each([
+    ['en', 'What does it cost?'],
+    ['sw', 'Inagharimu kiasi gani?'],
+  ])('Frage nach den Kosten (%s)', (lang, question) => {
+    const entry = faq(page(lang), question);
+    expect(entry).toBeTruthy();
+    const answer = entry!.replace(/<summary[\s\S]*?<\/summary>/, '').replace(/<[^>]+>/g, ' ');
+    // No amount: no digits, no currency.
+    expect(answer).not.toMatch(/\d|TZS|Tsh|USD|EUR|€|\$/i);
+    expect(entry).toContain(`href="/${lang}/contact/"`);
+  });
+});
+
+describe('Startseite nach dem Board', () => {
+  it('has the sections of the board, each reachable from the navigation', () => {
+    for (const lang of ['en', 'sw']) {
+      const html = page(lang);
+      for (const id of ['features', 'roles', 'offline', 'privacy', 'faq']) {
+        expect(html).toContain(`id="${id}"`);
+      }
+    }
+  });
+
+  it('labels the drawn app screens with the texts of the app', () => {
+    const sw = page('sw');
+    // packages/i18n/locales/sw: attendance.short, finance.fees.recordPayment, common.connection
+    expect(sw).toContain('Weka malipo');
+    expect(sw).toContain('Nje ya mtandao – kumbukumbu 2 zinasubiri kutumwa');
+    expect(sw).toMatch(/>Y<\/span>[\s\S]*?>C<\/span>[\s\S]*?>H<\/span>[\s\S]*?>R<\/span>/);
+    const en = page('en');
+    expect(en).toContain('Record payment');
+    expect(en).toContain('Offline – 2 entries waiting to be sent');
+  });
+
+  it('links the user guide in the language of the page', () => {
+    expect(page('en')).toContain('href="https://docs.darasani.app/en/"');
+    expect(page('sw')).toContain('href="https://docs.darasani.app/sw/"');
+  });
+});
+
 describe('Sprachwechsel auf derselben Seite', () => {
   /** hreflang → href of the alternate links in the head of a page. */
   const alternates = (html: string) =>
