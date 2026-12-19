@@ -5,6 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { headersFor, parseHeaders } from '../e2e/headers-file.ts';
 
 const dist = join(import.meta.dirname, '..', 'dist');
 /** HTML of the page at `path` below dist/, e.g. `en/contact`. */
@@ -202,5 +203,67 @@ describe('Sprachwechsel auf derselben Seite', () => {
     const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
     expect(robots).toContain('User-agent: *');
     expect(robots).toContain('Sitemap: https://darasani.app/sitemap.xml');
+  });
+});
+
+describe('Auslieferung über Cloudflare', () => {
+  const root = join(import.meta.dirname, '..');
+  const headers = (path: string) =>
+    headersFor(parseHeaders(readFileSync(join(dist, '_headers'), 'utf8')), path);
+  const CSP =
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; " +
+    "connect-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; " +
+    "frame-ancestors 'none'";
+
+  it('sends the security headers with every page and file', () => {
+    for (const path of ['/', '/en/', '/de/datenschutz/', '/no-such-page/', '/_astro/x.css']) {
+      expect(headers(path), path).toMatchObject({
+        'content-security-policy': CSP,
+        'strict-transport-security': 'max-age=31536000; includeSubDomains',
+        'x-content-type-options': 'nosniff',
+        'referrer-policy': 'strict-origin-when-cross-origin',
+        'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+      });
+    }
+  });
+
+  it('keeps the files with a hash for a year and leaves the pages to the default', () => {
+    expect(headers('/_astro/Page.e6vzYrqk.css')['cache-control']).toBe(
+      'public, max-age=31536000, immutable',
+    );
+    // HTML keeps Cloudflare's default, public, max-age=0, must-revalidate: like no-cache.
+    expect(headers('/en/')['cache-control']).toBeUndefined();
+  });
+
+  it('serves dist/ with a slash after every page and 404.html for unknown paths', () => {
+    // wrangler.jsonc: a Worker with static files only, no code of its own. JSON with comments
+    // and trailing commas, as Wrangler reads it.
+    const config = JSON.parse(
+      readFileSync(join(root, 'wrangler.jsonc'), 'utf8')
+        .replace(/^\s*\/\/.*$/gm, '')
+        .replace(/,(\s*[}\]])/g, '$1'),
+    ) as Record<string, unknown>;
+    expect(config).toMatchObject({
+      name: 'darasani-website',
+      assets: {
+        directory: './dist',
+        html_handling: 'force-trailing-slash',
+        not_found_handling: '404-page',
+      },
+      workers_dev: false,
+      preview_urls: false,
+      routes: [{ pattern: 'darasani.app', custom_domain: true }],
+    });
+    expect(config).not.toHaveProperty('main');
+  });
+
+  it.each([
+    ['de/datenschutz', 'Cloudflare, Inc.', 'EU-US Data Privacy Framework', 'Art. 45 DSGVO'],
+    ['en/privacy', 'Cloudflare, Inc.', 'EU-US Data Privacy Framework', 'Art. 45 GDPR'],
+    ['sw/privacy', 'Cloudflare, Inc.', 'EU-US Data Privacy Framework', 'Ibara ya 45 GDPR'],
+  ])('names Cloudflare as hoster and the transfer to the USA (%s)', (path, ...texts) => {
+    const html = page(path);
+    for (const text of texts) expect(html, text).toContain(text);
+    expect(html).not.toContain('[Hoster, Name und Sitz]');
   });
 });
