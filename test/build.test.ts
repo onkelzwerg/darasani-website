@@ -1,6 +1,6 @@
 /**
- * Tests against the build output in dist/ (website D11). `test` depends on `build` in
- * turbo.json, so dist/ is fresh when they run.
+ * Tests against the build output in dist/ (website D11). Build first (`pnpm build && pnpm test`,
+ * or `pnpm check`), so dist/ is fresh when they run.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';

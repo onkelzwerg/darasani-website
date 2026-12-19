@@ -1,14 +1,22 @@
 {
-  "name": "@tsm/website",
+  "name": "darasani-website",
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro sync && tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build && pnpm test",
     "e2e": "playwright test"
   },
   "dependencies": {
@@ -18,9 +26,14 @@
     "intl-messageformat": "^12.2.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.7",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
     "typescript": "~6.0.3",
+    "typescript-eslint": "8.74.0",
     "vitest": "^5.1.1"
   }
 }

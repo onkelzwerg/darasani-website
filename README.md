@@ -1,28 +1,34 @@
-# Public website (`@tsm/website`)
+# Public website of darasani
 
 The public website of darasani in English (`/en/`) and Kiswahili (`/sw/`), with the legal notice
 and privacy policy also in German (`/de/impressum/`, `/de/datenschutz/`, the authoritative
 version). A static [Astro](https://astro.build) site: HTML, CSS, fonts, SVG and one script, no
-cookies, no tracking, no files from other hosts (OpenSpec change `website`, design D2, D8).
+cookies, no tracking, no files from other hosts.
 
-The website is **self-contained** so it can move into a repository of its own: it uses no package
-of the monorepo and no configuration outside this folder (`test/standalone.test.ts`).
+The website was built in the darasani monorepo (OpenSpec change `website`; the design decisions
+D1–D11 referred to below are in its `design.md`) and moved into this repository of its own with
+its history.
 
 ## Commands
 
-Run from this folder (or with `pnpm --filter @tsm/website <command>` from the root):
+Node 26 (`.nvmrc`) and pnpm (`packageManager` in `package.json`, e.g. via `corepack enable`).
+Run `pnpm install` once.
 
 | Command          | What it does                                                          |
 | ---------------- | --------------------------------------------------------------------- |
 | `pnpm dev`       | Development server with reload                                        |
 | `pnpm build`     | Static site into `dist/`, followed by the checks below                |
 | `pnpm typecheck` | `astro sync` and TypeScript                                           |
+| `pnpm lint`      | ESLint                                                                |
+| `pnpm format`    | Prettier (`pnpm format:check` only checks)                            |
 | `pnpm test`      | Vitest against `dist/` and fixture builds (build first)               |
+| `pnpm check`     | All of the above in order: typecheck, lint, format, build, test       |
 | `pnpm e2e`       | Playwright against `dist/`: desktop, phone at 320 px, iPhone (WebKit) |
 
 Playwright needs its browsers once: `pnpm exec playwright install chromium webkit`. The tests
 serve `dist/` with `e2e/static-server.ts` on port 4400, like a static host (slash redirect, 404
-page). They run locally only, not in the CI of the monorepo (design D11).
+page). The CI (`.github/workflows/ci.yml`) runs `pnpm check` and `pnpm e2e` on every pull request
+and on `main`.
 
 ## Checks during the build
 
@@ -48,9 +54,9 @@ policy on every page, hreflang and the authoritative German version are checked 
 | `src/app-text/texts.ts`     | Labels of the drawn app screens, a word-for-word copy of the app |
 
 The labels of the drawn app screens are the texts of the app, copied from
-`packages/i18n/locales/`. As long as the website lives in the monorepo,
-`test/standalone.test.ts` compares the copy and the date and amount formats with the app and
-fails when the app changes a text: copy the new wording into `src/app-text/texts.ts`.
+`packages/i18n/locales/` of the darasani monorepo. Outside the monorepo nothing compares them any
+more (`test/standalone.test.ts` skips that comparison): when the app changes a text shown on the
+drawn screens, copy the new wording into `src/app-text/texts.ts` by hand.
 
 ## Release build
 
@@ -89,20 +95,10 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 With `PUBLIC_CONTACT_ENDPOINT` on another host, add that origin to `form-action`.
 
-## Moving into a repository of its own
+## Origin
 
-The code needs nothing from the monorepo. What the monorepo provides around it and has to come
-along:
-
-- `package.json`: rename the package if wanted; add `"packageManager"` and an `engines` entry
-  for Node 26 (from `.nvmrc` of the monorepo). Run `pnpm install` for a lockfile of its own.
-- Lint and format: copy `eslint.config.js` and `.prettierrc.json` from the root of the monorepo
-  (or the parts that apply) and add `eslint`, `prettier` and their plugins as dev dependencies.
-- `turbo.json` extends the root configuration (`"extends": ["//"]`); remove it, the scripts in
-  `package.json` work without Turbo (`pnpm build && pnpm test` for the tests).
-- `test/standalone.test.ts`: the comparison with `packages/i18n` skips itself outside the
-  monorepo; the labels then stay as copied until someone updates them by hand.
-- CI: a job with `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm build`, `pnpm test`
-  and, with the browsers installed, `pnpm e2e`.
-- In the monorepo afterwards: remove `apps/website/` and the line `apps/website/*` in
-  `.github/scripts/ci-e2e-scope.sh`.
+Moved out of `apps/website/` of the darasani monorepo with `git subtree split`, so the history of
+the website came along. What the monorepo provided around it is now here: `.nvmrc`,
+`packageManager` and `engines` in `package.json`, `pnpm-workspace.yaml` (install scripts allowed
+for esbuild), the parts of `eslint.config.js` and `.prettierrc.json` that apply to the website,
+`.gitignore` and a CI of its own. `turbo.json` is gone; `pnpm check` runs the steps in order.
