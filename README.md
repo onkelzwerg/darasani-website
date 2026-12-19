@@ -76,24 +76,43 @@ instead of preparing an email (stage 2, D5). Without it, the form opens a prepar
   (`/en/contact` → `/en/contact/`). Unknown paths get `404.html` with status 404.
 - `/` is a short page that chooses the language from the browser and links to both.
 - Files under `/_astro/` carry a hash in their name: `Cache-Control: public, max-age=31536000,
-immutable`. HTML: `Cache-Control: no-cache`.
+immutable`. HTML: `Cache-Control: no-cache` or an equivalent.
+- The security headers (a strict Content-Security-Policy, everything from the own host, no inline
+  script or style) are in [`public/_headers`](public/_headers), in Cloudflare's format. Another
+  server needs the same headers. With `PUBLIC_CONTACT_ENDPOINT` on another host, add that origin
+  to `form-action`.
 - The privacy policy states what the host logs and for how long (`hoster` and
   `logRetentionDays` in `src/site.ts`); configure the server to match.
 
-Proposed headers (everything is served from the own host, no inline script or style; the
-Content-Security-Policy is one line, wrapped here):
+`e2e/static-server.ts` serves `dist/` this way, with the headers of `_headers`, so the end-to-end
+tests run under the real Content-Security-Policy.
 
-```
-Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
-  font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none';
-  frame-ancestors 'none'
-Strict-Transport-Security: max-age=31536000; includeSubDomains
-X-Content-Type-Options: nosniff
-Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: camera=(), microphone=(), geolocation=()
-```
+## Cloudflare
 
-With `PUBLIC_CONTACT_ENDPOINT` on another host, add that origin to `form-action`.
+The website runs on Cloudflare as a Worker with static files only (`wrangler.jsonc`, no code of
+its own). On the Free plan, requests for static files cost nothing.
+
+1. The zone `darasani.app` is in the Cloudflare account (as for the sandbox, see `infra/README.md`
+   of the monorepo). `darasani.app` itself must have no DNS record yet; `*.sandbox` stays as it
+   is: **DNS only** (grey cloud). Cloudflare's free certificate covers only one level
+   (`*.darasani.app`), not `upendo.sandbox.darasani.app`; Caddy on the server holds that one.
+2. Workers & Pages → Create → Import a repository → this repository. Build command `pnpm build`,
+   deploy command `npx wrangler deploy` (the default). If the build uses an older Node than
+   `.nvmrc`, set the variable `NODE_VERSION=26`. For the release build also
+   `WEBSITE_RELEASE=1`.
+3. The first deployment creates the custom domain `darasani.app` with DNS record and certificate
+   (`routes` in `wrangler.jsonc`). There is no `*.workers.dev` address (`workers_dev: false`).
+   For `www.darasani.app`, add a redirect rule to `https://darasani.app`.
+4. In the zone, leave off everything that changes the pages or sets cookies, or the promises of
+   the privacy policy no longer hold and the Content-Security-Policy blocks what is injected:
+   Web Analytics, Zaraz, Rocket Loader, Email Address Obfuscation (Scrape Shield), Bot Fight Mode
+   (sets the cookie `__cf_bm`).
+5. In the privacy policy, `logRetentionDays` is still open: take the period from Cloudflare's
+   data processing agreement and privacy policy.
+
+For a demo that should not be public yet (the legal notice still shows placeholders), put
+Cloudflare Access in front of `darasani.app` (Zero Trust → Access → Applications; free for up to
+50 users), so only invited addresses see the website.
 
 ## Origin
 

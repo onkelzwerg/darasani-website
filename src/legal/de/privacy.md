@@ -23,6 +23,13 @@ Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art.
 DSGVO). Die Logdateien werden nach {{logRetentionDays}} Tagen gelöscht. Der Hoster verarbeitet
 die Daten in unserem Auftrag (Art. 28 DSGVO).
 
+Cloudflare beantwortet Aufrufe aus einem weltweiten Netz von Rechenzentren, in der Regel aus einem
+in Ihrer Nähe. Dabei können Ihre Daten in die USA und in andere Länder außerhalb der EU
+übermittelt werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert; für die USA
+gilt damit der Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Für andere Länder
+gelten die Standardvertragsklauseln der EU-Kommission im Auftragsverarbeitungsvertrag mit
+Cloudflare (Art. 46 Abs. 2 lit. c DSGVO).
+
 ## 3. Kontaktformular, E-Mail, Telefon und WhatsApp
 
 Das Kontaktformular schickt nichts an unseren Server. Es öffnet Ihr E-Mail-Programm mit einer
@@ -37,10 +44,10 @@ seinen eigenen Bedingungen. Wenn Sie das nicht möchten, erreichen Sie uns per E
 
 Sollte das Formular künftig über einen Versanddienst laufen, passen wir diese Erklärung vorher an.
 
-## 4. Keine Cookies, keine Analyse, Schriften auf eigenem Server
+## 4. Keine Cookies, keine Analyse, Schriften vom selben Server
 
 Die Website setzt keine Cookies, speichert nichts in Ihrem Browser und nutzt keine Dienste zur
-Analyse oder Werbung. Schriften, Bilder, Stile und Skripte kommen von unserem eigenen Server.
+Analyse oder Werbung. Schriften, Bilder, Stile und Skripte kommen vom selben Server wie die Seite selbst.
 Deshalb fragt die Website keine Einwilligung ab.
 
 ## 5. Links auf andere Seiten

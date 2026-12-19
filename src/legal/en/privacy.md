@@ -22,6 +22,13 @@ from (referrer). This is needed to deliver the page and to fend off attacks. The
 legitimate interest in a secure operation (Art. 6 (1) (f) GDPR). The log files are deleted after
 {{logRetentionDays}} days. The hoster processes the data on our behalf (Art. 28 GDPR).
 
+Cloudflare answers requests from a worldwide network of data centres, usually from one near you.
+Your data may therefore be transferred to the USA and to other countries outside the EU.
+Cloudflare is certified under the EU-US Data Privacy Framework; for the USA the adequacy decision
+of the European Commission applies (Art. 45 GDPR). For other countries the standard contractual
+clauses of the European Commission in the data processing agreement with Cloudflare apply
+(Art. 46 (2) (c) GDPR).
+
 ## 3. Contact form, email, phone and WhatsApp
 
 The contact form sends nothing to our server. It opens your email program with a prepared
@@ -36,10 +43,10 @@ terms. If you do not want this, reach us by email or phone.
 
 Should the form be sent through a mailing service in future, we will update this policy first.
 
-## 4. No cookies, no analytics, fonts on our own server
+## 4. No cookies, no analytics, fonts from the same server
 
 The website sets no cookies, stores nothing in your browser and uses no services for analytics or
-advertising. Fonts, images, styles and scripts come from our own server. This is why the website
+advertising. Fonts, images, styles and scripts come from the same server as the page itself. This is why the website
 does not ask for consent.
 
 ## 5. Links to other sites

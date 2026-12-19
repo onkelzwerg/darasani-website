@@ -1,0 +1,19 @@
+// The website on Cloudflare: a Worker with static files only, no code of its own (no `main`).
+// Workers Builds runs `pnpm build`, then `npx wrangler deploy` with this file.
+{
+  "name": "darasani-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /en/contact → /en/contact/, as the pages are <path>/index.html.
+    "html_handling": "force-trailing-slash",
+    // Unknown paths get 404.html with status 404.
+    "not_found_handling": "404-page",
+  },
+  // Only at the own domain: no copy at *.workers.dev and no preview addresses to be indexed.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Cloudflare creates the DNS record and the certificate; the zone darasani.app must be in the
+  // same account and have no other record for darasani.app itself.
+  "routes": [{ "pattern": "darasani.app", "custom_domain": true }],
+}
