@@ -23,6 +23,13 @@ kisheria ni maslahi yetu halali katika uendeshaji salama (Ibara ya 6 (1) (f) GDP
 seva zinafutwa baada ya siku {{logRetentionDays}}. Mtoa huduma anashughulikia data kwa niaba yetu
 (Ibara ya 28 GDPR).
 
+Cloudflare hujibu maombi kutoka mtandao wa vituo vya data duniani kote, kwa kawaida kutoka kituo
+kilicho karibu nawe. Kwa hiyo taarifa zako zinaweza kuhamishiwa Marekani na nchi nyingine nje ya
+Umoja wa Ulaya. Cloudflare imethibitishwa chini ya EU-US Data Privacy Framework; kwa Marekani
+kunatumika uamuzi wa Tume ya Ulaya kuhusu ulinzi wa kutosha (Ibara ya 45 GDPR). Kwa nchi nyingine
+kunatumika vifungu vya kawaida vya mkataba vya Tume ya Ulaya katika mkataba wa uchakataji data na
+Cloudflare (Ibara ya 46 (2) (c) GDPR).
+
 ## 3. Fomu ya mawasiliano, barua pepe, simu na WhatsApp
 
 Fomu ya mawasiliano haitumi chochote kwenye seva yetu. Inafungua programu yako ya barua pepe na
@@ -37,10 +44,10 @@ yake mwenyewe. Kama hutaki hivyo, wasiliana nasi kwa barua pepe au simu.
 
 Kama siku zijazo fomu itatumwa kupitia huduma ya kutuma barua, tutasasisha sera hii kwanza.
 
-## 4. Hakuna vidakuzi, hakuna uchambuzi, fonti kwenye seva yetu
+## 4. Hakuna vidakuzi, hakuna uchambuzi, fonti kutoka seva ileile
 
 Tovuti haiweki vidakuzi, haihifadhi chochote kwenye kivinjari chako na haitumii huduma za
-uchambuzi au matangazo. Fonti, picha, mitindo na skripti zinatoka kwenye seva yetu wenyewe. Ndiyo
+uchambuzi au matangazo. Fonti, picha, mitindo na skripti zinatoka kwenye seva ileile ya ukurasa wenyewe. Ndiyo
 sababu tovuti haiombi idhini yako.
 
 ## 5. Viungo kwenda tovuti nyingine

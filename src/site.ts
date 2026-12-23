@@ -37,7 +37,8 @@ export const operator = {
   vatId: placeholder('USt-IdNr., falls vorhanden'),
   /** Responsible for the content according to § 18 (2) MStV */
   responsible: placeholder('Verantwortlich nach § 18 Abs. 2 MStV, Name und Anschrift'),
-  hoster: placeholder('Hoster, Name und Sitz'),
+  /** The privacy policy names Cloudflare by name for the transfer to the USA: change it there too. */
+  hoster: 'Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA',
   /** Days the hoster keeps the server logs, as a number */
   logRetentionDays: placeholder('Speicherdauer der Server-Logs in Tagen'),
 } satisfies Record<string, Value>;

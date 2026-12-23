@@ -1,0 +1,14 @@
+# Response headers on Cloudflare (website D2, D8): copied into dist/ by the build and read by
+# Cloudflare's static file handling. Everything is served from the own host, with no inline script
+# or style. With PUBLIC_CONTACT_ENDPOINT on another host, add that origin to form-action.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Files with a hash in their name never change. Pages keep Cloudflare's default
+# (public, max-age=0, must-revalidate), which works like no-cache.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
