@@ -1,12 +1,13 @@
 ---
 title: Impressum
-description: Anbieterkennzeichnung der Website darasani nach § 5 DDG und § 18 MStV.
+description: Anbieterkennzeichnung der Website darasani nach § 5 DDG.
 reviewed: true
 ---
 
 ## Anbieter
 
-{{name}}, {{legalForm}}\
+{{name}}\
+{{legalForm}}\
 {{street}}\
 {{postcodeCity}}\
 {{country}}
@@ -20,16 +21,14 @@ reviewed: true
 E-Mail: {{email}}\
 Telefon: {{phone}}
 
-## Registereintrag und Umsatzsteuer-Identifikationsnummer
+## Registereintrag
 
-{{register}}\
+{{register}}
+
+## Umsatzsteuer-Identifikationsnummer
+
 {{vatId}}
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
 {{responsible}}
-
-## Verbraucherstreitbeilegung
-
-Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
-Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).

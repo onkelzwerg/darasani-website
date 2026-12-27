@@ -43,10 +43,8 @@ describe('composeMailto', () => {
   });
 
   it('labels the fields in the language of the page', () => {
-    expect(parse(composeMailto(FIELDS, 'en', TO)).body).toContain(
-      'Phone or WhatsApp: 0754 123 456',
-    );
-    expect(parse(composeMailto(FIELDS, 'sw', TO)).body).toContain('Simu au WhatsApp: 0754 123 456');
+    expect(parse(composeMailto(FIELDS, 'en', TO)).body).toContain('Phone: 0754 123 456');
+    expect(parse(composeMailto(FIELDS, 'sw', TO)).body).toContain('Simu: 0754 123 456');
   });
 
   it('encodes umlauts and other letters outside ASCII', () => {

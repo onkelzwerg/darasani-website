@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { headersFor, parseHeaders } from '../e2e/headers-file.ts';
+import { operator, show } from '../src/site.ts';
 
 const dist = join(import.meta.dirname, '..', 'dist');
 /** HTML of the page at `path` below dist/, e.g. `en/contact`. */
@@ -29,11 +30,13 @@ describe('Website auf Englisch und Kiswahili', () => {
     const en = page('en');
     expect(en).toMatch(/<html lang="en"/);
     expect(firstText(en, 'h1')).toBe(
-      'Run your school from a phone. Even when the network is down.',
+      'Know who has paid, who is in class and who is in the dorm tonight.',
     );
     const sw = page('sw');
     expect(sw).toMatch(/<html lang="sw"/);
-    expect(firstText(sw, 'h1')).toBe('Endesha shule yako kwa simu. Hata mtandao ukikatika.');
+    expect(firstText(sw, 'h1')).toBe(
+      'Jua nani amelipa ada, nani yupo darasani na nani yupo bwenini usiku huu.',
+    );
   });
 
   it('builds every page under the same path in both languages', () => {
@@ -71,6 +74,24 @@ describe('Startseite nach dem Board', () => {
       for (const id of ['features', 'roles', 'offline', 'privacy', 'faq']) {
         expect(html).toContain(`id="${id}"`);
       }
+    }
+  });
+
+  it('follows PASTOR: problem, amplify, story, solution, transformation, offer, response', () => {
+    for (const lang of ['en', 'sw']) {
+      const html = page(lang);
+      const ids = ['problem', 'amplify', 'story', 'features', 'roles', 'offer', 'cta'];
+      const places = ids.map((id) => html.indexOf(`id="${id}-title"`));
+      expect(places, lang).not.toContain(-1);
+      expect(places, lang).toEqual([...places].sort((a, b) => a - b));
+    }
+  });
+
+  it('does not advertise the PDPA or a registration that does not exist yet', () => {
+    for (const path of ['en', 'sw', 'en/contact', 'sw/contact']) {
+      expect(page(path), path).not.toMatch(
+        /PDPA|PDPC|Personal Data Protection|Ulinzi wa Taarifa Binafsi/i,
+      );
     }
   });
 
@@ -146,14 +167,39 @@ describe('Impressum und Datenschutz von jeder Seite erreichbar', () => {
     expect(page('de/datenschutz')).not.toContain('data-authoritative');
   });
 
-  it('fills in the details of the operator and shows open ones in brackets', () => {
+  it('fills in the details of the operator', () => {
     for (const path of ['en/legal-notice', 'sw/legal-notice', 'de/impressum', 'de/datenschutz']) {
       expect(existsSync(join(dist, path, 'index.html')), path).toBe(true);
       const html = page(path);
       expect(html, path).not.toContain('{{');
-      expect(html, path).toContain('[Straße und Hausnummer]');
+      for (const field of ['name', 'street', 'postcodeCity', 'email', 'phone'] as const) {
+        expect(html, `${path} ${field}`).toContain(show(operator[field]));
+      }
+      expect(html, path).not.toMatch(/\[(?:Vor-|Straße|PLZ|E-Mail|Telefon)/);
     }
     expect(page('de/impressum')).toContain('Deutschland / Germany / Ujerumani');
+  });
+
+  it('offers email and phone only, no WhatsApp', () => {
+    for (const path of ['en/contact', 'sw/contact', 'de/datenschutz', 'en/privacy', 'sw/privacy']) {
+      expect(page(path), path).not.toMatch(/whatsapp|wa\.me/i);
+    }
+  });
+
+  it('names a private person without the sections that do not apply', () => {
+    const notice = page('de/impressum');
+    for (const text of [
+      'Rechtsform',
+      'Vertreten durch',
+      'Registereintrag',
+      'Umsatzsteuer',
+      'Verbraucherstreitbeilegung',
+      '§ 18 Abs. 2',
+    ]) {
+      expect(notice, text).not.toContain(text);
+    }
+    expect(page('en/legal-notice')).not.toMatch(/Represented by|Register entry|§ 18 \(2\)/);
+    expect(page('sw/legal-notice')).not.toMatch(/Anawakilishwa na|Usajili|§ 18 \(2\)/);
   });
 });
 

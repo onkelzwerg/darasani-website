@@ -5,7 +5,7 @@ import SectionHead from '../../components/SectionHead.astro';
 import { TEXTS } from '../../content/index.ts';
 import Page from '../../layouts/Page.astro';
 import { alternatesOf, langPaths, type Lang } from '../../i18n.ts';
-import { contactLinks, operator, show } from '../../site.ts';
+import { contactLinks } from '../../site.ts';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -26,17 +26,6 @@ const links = contactLinks();
         <div>
           <dt>{details.phone}</dt>
           <dd><a href={links.phone.href}>{links.phone.text}</a></dd>
-        </div>
-        <div>
-          <dt>{details.whatsapp}</dt>
-          <dd>
-            <a href={links.whatsapp.href}>{details.whatsappLink}</a>
-            <span class="contact__number">{links.whatsapp.text}</span>
-          </dd>
-        </div>
-        <div>
-          <dt>{details.reply}</dt>
-          <dd>{details.replyTime(show(operator.replyDays))}</dd>
         </div>
       </dl>
     </div>
@@ -104,11 +93,6 @@ const links = contactLinks();
     min-height: 44px;
     color: var(--teal-700);
     overflow-wrap: anywhere;
-  }
-
-  .contact__number {
-    color: var(--grey-600);
-    font-weight: 400;
   }
 
   @media (max-width: 767px) {

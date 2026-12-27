@@ -1,8 +1,8 @@
 ---
 /**
- * The start page (website D1, board 3 and 4): head with the register on a phone, reasons, fees
- * with a phone, attendance, exams and boarding, the offline band, roles, data protection, how to
- * start, questions and the call to contact.
+ * The start page (website D1), built after PASTOR: head with the register on a phone, problem,
+ * amplify, story and solution (fees with a phone, boarding, attendance, exams, the offline band),
+ * transformation (roles), data protection, offer, questions and the response (call to contact).
  */
 import Button from '../../components/Button.astro';
 import PhoneFrame from '../../components/PhoneFrame.astro';
@@ -11,6 +11,7 @@ import Band from '../../components/home/Band.astro';
 import FaqItem from '../../components/home/FaqItem.astro';
 import FeatureRow from '../../components/home/FeatureRow.astro';
 import Hero from '../../components/home/Hero.astro';
+import Prose from '../../components/home/Prose.astro';
 import ReasonList from '../../components/home/ReasonList.astro';
 import RoleList from '../../components/home/RoleList.astro';
 import FeeScreen from '../../components/screens/FeeScreen.astro';
@@ -33,16 +34,36 @@ const contact = pagePath(lang, 'contact');
     </PhoneFrame>
   </Hero>
 
-  <section class="container section split" aria-labelledby="why-title">
+  <section class="container section split" aria-labelledby="problem-title">
     <div class="split__head">
       <SectionHead
-        id="why-title"
-        eyebrow={home.reasons.eyebrow}
-        title={home.reasons.title}
-        lead={home.reasons.lead}
+        id="problem-title"
+        eyebrow={home.problem.eyebrow}
+        title={home.problem.title}
+        lead={home.problem.lead}
       />
     </div>
-    <div class="split__body"><ReasonList items={home.reasons.items} /></div>
+    <div class="split__body"><ReasonList items={home.problem.items} /></div>
+  </section>
+
+  <section class="amplify" aria-labelledby="amplify-title">
+    <div class="container section section--tight split">
+      <div class="split__head">
+        <SectionHead
+          id="amplify-title"
+          eyebrow={home.amplify.eyebrow}
+          title={home.amplify.title}
+        />
+      </div>
+      <div class="split__body"><Prose paragraphs={home.amplify.paragraphs} /></div>
+    </div>
+  </section>
+
+  <section class="container section split" aria-labelledby="story-title">
+    <div class="split__head">
+      <SectionHead id="story-title" eyebrow={home.story.eyebrow} title={home.story.title} />
+    </div>
+    <div class="split__body"><Prose paragraphs={home.story.paragraphs} /></div>
   </section>
 
   <section class="ruled-top" id="features" aria-labelledby="features-title">
@@ -115,21 +136,18 @@ const contact = pagePath(lang, 'contact');
     </div>
   </section>
 
-  <section class="container section start" aria-labelledby="start-title">
-    <SectionHead id="start-title" eyebrow={home.start.eyebrow} title={home.start.title} />
-    <ol class="start__steps">
+  <section class="container section offer" aria-labelledby="offer-title">
+    <SectionHead id="offer-title" eyebrow={home.offer.eyebrow} title={home.offer.title} />
+    <ul class="offer__items">
       {
-        home.start.steps.map((step, index) => (
+        home.offer.items.map((item) => (
           <li>
-            <span class="start__no" aria-hidden="true">
-              {index + 1}
-            </span>
-            <strong>{step.title}</strong>
-            <span>{step.text}</span>
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
           </li>
         ))
       }
-    </ol>
+    </ul>
   </section>
 
   <section class="container section section--last split" id="faq" aria-labelledby="faq-title">
@@ -218,6 +236,7 @@ const contact = pagePath(lang, 'contact');
     line-height: 26px;
   }
 
+  .amplify,
   .privacy {
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
@@ -244,51 +263,42 @@ const contact = pagePath(lang, 'contact');
     line-height: 25px;
   }
 
-  .start {
+  .offer {
     display: flex;
     flex-direction: column;
     gap: 40px;
   }
 
-  .start :global(.section-head) {
+  .offer :global(.section-head) {
     max-width: 640px;
   }
 
-  .start__steps {
+  .offer__items {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    column-gap: 40px;
     margin: 0;
     padding: 0;
     border-top: 1.5px solid var(--ink);
     list-style: none;
   }
 
-  .start__steps li {
+  .offer__items li {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    padding: var(--space-5) var(--space-5) var(--space-5) 0;
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--rule);
     color: var(--grey-700);
     font-size: 16px;
     line-height: 25px;
   }
 
-  .start__steps li + li {
-    padding-left: var(--space-5);
-    border-left: 1px solid var(--rule);
-  }
-
-  .start__steps strong {
+  .offer__items strong {
     color: var(--ink);
     font-size: 19px;
   }
 
-  .start__no {
-    color: var(--teal-700);
-    font-family: var(--font-head);
-    font-size: 40px;
-    line-height: 44px;
-  }
 
   .faq {
     border-top: 1.5px solid var(--ink);
@@ -353,11 +363,8 @@ const contact = pagePath(lang, 'contact');
       padding: 20px 0;
     }
 
-    .start__steps li,
-    .start__steps li + li {
+    .offer__items li {
       padding: 20px 0;
-      border-left: 0;
-      border-bottom: 1px solid var(--rule);
     }
 
     .cta__inner {

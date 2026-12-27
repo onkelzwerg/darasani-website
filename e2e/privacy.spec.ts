@@ -40,7 +40,7 @@ test.describe('Keine Cookies, kein Tracking, keine fremden Server', () => {
     const form = page.getByRole('form', { name: 'Contact form' });
     await form.getByLabel('Your name').fill('Neema Joseph');
     await form.getByLabel('School or organisation').fill('Upendo Primary');
-    await form.getByLabel('Phone or WhatsApp').fill('0754 123 456');
+    await form.getByLabel('Phone').fill('0754 123 456');
     await form.getByLabel('Message').fill('We would like to see darasani.');
     await form.getByRole('checkbox').check();
     await form.getByRole('button', { name: 'Send message' }).click();

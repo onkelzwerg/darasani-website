@@ -2,12 +2,13 @@
 title: Datenschutzerklärung
 description: Wie die Website darasani mit personenbezogenen Daten umgeht, nach Art. 13 DSGVO.
 reviewed: true
-summary: Diese Website setzt keine Cookies, nutzt kein Tracking und lädt nichts von fremden Servern. Wir verarbeiten nur, was Sie uns über das Kontaktformular, per E-Mail, Telefon oder WhatsApp schicken.
+summary: Diese Website setzt keine Cookies, nutzt kein Tracking und lädt nichts von fremden Servern. Wir verarbeiten nur, was Sie uns über das Kontaktformular, per E-Mail oder Telefon mitteilen.
 ---
 
 ## 1. Verantwortlicher
 
-{{name}}, {{legalForm}}\
+{{name}}\
+{{legalForm}}\
 {{street}}\
 {{postcodeCity}}\
 {{country}}\
@@ -20,8 +21,9 @@ Die Website liegt bei {{hoster}}. Bei jedem Aufruf verarbeitet der Server Ihre I
 Zeitpunkt, die aufgerufene Seite, die übertragene Datenmenge, den Browser (User-Agent) und die
 zuvor besuchte Seite (Referrer). Das ist nötig, um die Seite auszuliefern und Angriffe abzuwehren.
 Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f
-DSGVO). Die Logdateien werden nach {{logRetentionDays}} Tagen gelöscht. Der Hoster verarbeitet
-die Daten in unserem Auftrag (Art. 28 DSGVO).
+DSGVO). Der Hoster verarbeitet die Daten in unserem Auftrag (Art. 28 DSGVO). Wir selbst führen
+keine eigenen Logdateien. Der Hoster bewahrt die Daten nur so lange auf, wie es für die Auslieferung
+und die Abwehr von Angriffen nötig ist.
 
 Cloudflare beantwortet Aufrufe aus einem weltweiten Netz von Rechenzentren, in der Regel aus einem
 in Ihrer Nähe. Dabei können Ihre Daten in die USA und in andere Länder außerhalb der EU
@@ -30,7 +32,7 @@ gilt damit der Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Für 
 gelten die Standardvertragsklauseln der EU-Kommission im Auftragsverarbeitungsvertrag mit
 Cloudflare (Art. 46 Abs. 2 lit. c DSGVO).
 
-## 3. Kontaktformular, E-Mail, Telefon und WhatsApp
+## 3. Kontaktformular, E-Mail und Telefon
 
 Das Kontaktformular schickt nichts an unseren Server. Es öffnet Ihr E-Mail-Programm mit einer
 vorbereiteten Nachricht; erst wenn Sie diese absenden, erhalten wir Ihre Angaben über Ihren
@@ -39,8 +41,12 @@ und Nachricht, um Ihre Anfrage zu beantworten. Rechtsgrundlage sind vorvertragli
 Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse, Anfragen zu
 beantworten (Art. 6 Abs. 1 lit. f DSGVO). Dasselbe gilt, wenn Sie uns anrufen oder schreiben.
 
-Wenn Sie uns über WhatsApp schreiben, verarbeitet auch der Anbieter WhatsApp Ihre Daten, nach
-seinen eigenen Bedingungen. Wenn Sie das nicht möchten, erreichen Sie uns per E-Mail oder Telefon.
+Sie sind nicht verpflichtet, uns Daten zu geben. Ohne Name, Schule und Telefonnummer können wir
+Ihre Anfrage aber nicht bearbeiten. Automatisierte Entscheidungen oder Profiling gibt es nicht.
+
+Unser E-Mail-Postfach liegt bei Apple (iCloud Mail). Dabei können Ihre Daten in die USA übermittelt
+werden. Grundlage dafür sind nach Angaben von Apple die Standardvertragsklauseln der EU-Kommission
+(Art. 46 Abs. 2 lit. c DSGVO).
 
 Sollte das Formular künftig über einen Versanddienst laufen, passen wir diese Erklärung vorher an.
 
@@ -48,11 +54,11 @@ Sollte das Formular künftig über einen Versanddienst laufen, passen wir diese 
 
 Die Website setzt keine Cookies, speichert nichts in Ihrem Browser und nutzt keine Dienste zur
 Analyse oder Werbung. Schriften, Bilder, Stile und Skripte kommen vom selben Server wie die Seite selbst.
-Deshalb fragt die Website keine Einwilligung ab.
+Deshalb fragt die Website keine Einwilligung nach § 25 TDDDG ab.
 
 ## 5. Links auf andere Seiten
 
-Die Website verlinkt die Nutzerdokumentation unter docs.darasani.app und WhatsApp. Erst wenn Sie
+Die Website verlinkt die Nutzerdokumentation unter docs.darasani.app. Erst wenn Sie
 einem Link folgen, erhält die andere Seite Daten von Ihnen; dort gelten deren Datenschutzhinweise.
 
 ## 6. Speicherdauer
