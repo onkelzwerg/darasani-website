@@ -1,0 +1,30 @@
+---
+/** A few paragraphs of running text next to the head of a section. */
+interface Props {
+  paragraphs: string[];
+}
+const { paragraphs } = Astro.props;
+---
+
+<div class="prose">
+  {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+</div>
+
+<style>
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 680px;
+    color: var(--grey-700);
+    font-size: 18px;
+    line-height: 29px;
+  }
+
+  @media (max-width: 767px) {
+    .prose {
+      font-size: 17px;
+      line-height: 27px;
+    }
+  }
+</style>

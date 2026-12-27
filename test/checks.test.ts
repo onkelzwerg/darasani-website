@@ -11,7 +11,7 @@ import {
   storageApis,
   unreviewedTexts,
 } from '../src/checks/index.ts';
-import { isPlaceholder, operator, placeholder } from '../src/site.ts';
+import { operator, placeholder } from '../src/site.ts';
 import { build, root, type Build } from './fixture-build.ts';
 
 describe('Website auf Englisch und Kiswahili', () => {
@@ -51,17 +51,15 @@ describe('Freigabe nur mit vollständigen Angaben des Betreibers', () => {
       { field: 'street', label: 'Straße und Hausnummer' },
       { field: 'email', label: 'E-Mail-Adresse' },
     ]);
-    expect(openPlaceholders({ name: 'Darasani GmbH' })).toEqual([]);
+    expect(openPlaceholders({ name: 'Darasani GmbH', register: null })).toEqual([]);
   });
 
-  describe('with the operator details of src/site.ts, where the address is still open', () => {
+  describe('with details that are still open', () => {
     let release: Build;
     let development: Build;
     beforeAll(() => {
-      // Precondition of both scenarios: the address of the operator is a placeholder.
-      expect(isPlaceholder(operator.street)).toBe(true);
-      release = build(null, { WEBSITE_RELEASE: '1' });
-      development = build(null, { WEBSITE_RELEASE: '' });
+      release = build('open-details', { WEBSITE_RELEASE: '1' });
+      development = build('open-details', { WEBSITE_RELEASE: '' });
     });
     afterAll(() => {
       release.cleanup();
@@ -72,7 +70,7 @@ describe('Freigabe nur mit vollständigen Angaben des Betreibers', () => {
       expect(release.ok).toBe(false);
       expect(release.output).toContain('WEBSITE_RELEASE');
       expect(release.output).toMatch(/street \(Straße und Hausnummer\)/);
-      expect(release.output).toMatch(/postcodeCity \(PLZ und Ort\)/);
+      expect(release.output).toMatch(/email \(E-Mail-Adresse\)/);
     });
 
     it('Entwicklungs-Build mit Platzhaltern', () => {
@@ -83,6 +81,15 @@ describe('Freigabe nur mit vollständigen Angaben des Betreibers', () => {
       expect(warning).toMatch(/street \(Straße und Hausnummer\)/);
       expect(warning).toMatch(/email \(E-Mail-Adresse\)/);
     });
+  });
+});
+
+describe('Angaben des Betreibers in src/site.ts', () => {
+  it('are complete, so the website can be released', () => {
+    expect(openPlaceholders(operator)).toEqual([]);
+    const release = build(null, { WEBSITE_RELEASE: '1' });
+    release.cleanup();
+    expect(release.ok, release.output).toBe(true);
   });
 });
 

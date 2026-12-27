@@ -6,7 +6,8 @@ reviewed: false
 
 ## Mtoaji
 
-{{name}}, {{legalForm}}\
+{{name}}\
+{{legalForm}}\
 {{street}}\
 {{postcodeCity}}\
 {{country}}
@@ -20,16 +21,14 @@ reviewed: false
 Barua pepe: {{email}}\
 Simu: {{phone}}
 
-## Usajili na namba ya VAT
+## Usajili
 
-{{register}}\
+{{register}}
+
+## Namba ya VAT
+
 {{vatId}}
 
 ## Anayewajibika kwa maudhui (§ 18 (2) MStV)
 
 {{responsible}}
-
-## Utatuzi wa migogoro ya watumiaji
-
-Hatuko tayari na hatulazimiki kushiriki katika taratibu za utatuzi wa migogoro mbele ya bodi ya
-usuluhishi ya watumiaji (§ 36 VSBG).

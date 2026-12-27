@@ -13,7 +13,7 @@ async function fill(page: Page, { skip = [] as string[], consent = true } = {}) 
   if (!skip.includes('name')) await form.getByLabel('Your name').fill(ENTRY.name);
   await form.getByLabel('Your role').selectOption({ label: 'Head teacher' });
   if (!skip.includes('school')) await form.getByLabel('School or organisation').fill(ENTRY.school);
-  if (!skip.includes('phone')) await form.getByLabel('Phone or WhatsApp').fill(ENTRY.phone);
+  if (!skip.includes('phone')) await form.getByLabel('Phone').fill(ENTRY.phone);
   if (!skip.includes('message')) await form.getByLabel('Message').fill(ENTRY.message);
   if (consent) await form.getByRole('checkbox').check();
   return form;
@@ -56,10 +56,10 @@ test.describe('Kontakt ohne Server', () => {
     await form.getByRole('button', { name: 'Send message' }).click();
 
     await expect(page.getByRole('status')).toBeHidden();
-    const phone = form.getByLabel('Phone or WhatsApp');
+    const phone = form.getByLabel('Phone');
     await expect(phone).toHaveAttribute('aria-invalid', 'true');
-    await expect(phone).toHaveAccessibleDescription(/enter a phone or WhatsApp number/);
-    await expect(form.getByText('Please enter a phone or WhatsApp number.')).toBeVisible();
+    await expect(phone).toHaveAccessibleDescription(/enter a phone number/);
+    await expect(form.getByText('Please enter a phone number.')).toBeVisible();
     await expect(phone).toBeFocused();
     // The other fields are fine.
     await expect(form.locator('[aria-invalid="true"]')).toHaveCount(1);
@@ -130,7 +130,7 @@ test.describe('Kontakt ohne Server', () => {
       const details = page.getByRole('main').locator('dl');
       await expect(details.locator('a[href^="mailto:"]')).toBeVisible();
       await expect(details.locator('a[href^="tel:"]')).toBeVisible();
-      await expect(details.locator('a[href^="https://wa.me/"]')).toBeVisible();
+      await expect(details.locator('a[href*="wa.me"]')).toHaveCount(0);
       // Without the script the form cannot send anything, so it is not shown.
       await expect(page.locator('form')).toBeHidden();
     }

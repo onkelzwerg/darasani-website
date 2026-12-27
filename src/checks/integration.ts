@@ -5,7 +5,7 @@
  */
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
-import { operator } from '../site.ts';
+import { operator, type Value } from '../site.ts';
 import {
   foreignResources,
   listPlaceholders,
@@ -18,7 +18,8 @@ import {
 /** A release build (WEBSITE_RELEASE=1) refuses open details of the operator (D7). */
 const isRelease = () => process.env.WEBSITE_RELEASE === '1';
 
-export function websiteChecks(): AstroIntegration {
+/** `details`: the details of the operator; only the tests pass others than those of src/site.ts. */
+export function websiteChecks(details: Record<string, Value> = operator): AstroIntegration {
   /** Origin of the website (`site`): addresses there are not foreign. */
   let ownOrigin: string | undefined;
   return {
@@ -50,7 +51,7 @@ export function websiteChecks(): AstroIntegration {
           );
         }
 
-        const open = openPlaceholders(operator);
+        const open = openPlaceholders(details);
         if (open.length > 0) {
           if (isRelease()) {
             problems.push(

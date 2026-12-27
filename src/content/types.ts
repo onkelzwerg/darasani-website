@@ -33,15 +33,19 @@ export interface Frame {
 /** Fixed numbers of entries, so both languages have the same items. */
 type Three<T> = [T, T, T];
 type Four<T> = [T, T, T, T];
-type Five<T> = [T, T, T, T, T];
 type Six<T> = [T, T, T, T, T, T];
+type Seven<T> = [T, T, T, T, T, T, T];
 
 interface TitledText {
   title: string;
   text: string;
 }
 
-/** Texts of the start page (website D1, board 3 and 4), section by section. */
+/**
+ * Texts of the start page, section by section, in the order of PASTOR: problem, amplify, story and
+ * solution, transformation, offer, response. Every claim must hold in the app as it is today; no
+ * quotes or numbers of schools that do not exist, no claim about a registration under the PDPA.
+ */
 export interface HomeText {
   hero: {
     eyebrow: string;
@@ -50,12 +54,18 @@ export interface HomeText {
     primary: string;
     secondary: string;
   };
-  /** "What we hear from schools": the six reasons as a numbered list. */
-  reasons: { eyebrow: string; title: string; lead: string; items: Six<TitledText> };
-  fees: { eyebrow: string; title: string; text: string; points: Three<string> };
-  /** Attendance, exams, boarding. */
+  /** Problem: what is hard today, as a numbered list. */
+  problem: { eyebrow: string; title: string; lead: string; items: Six<TitledText> };
+  /** Amplify: what happens when it stays that way. */
+  amplify: { eyebrow: string; title: string; paragraphs: Three<string> };
+  /** Story: where darasani comes from. */
+  story: { eyebrow: string; title: string; paragraphs: Three<string> };
+  /** Solution: fees, the three areas and offline. */
+  fees: { eyebrow: string; title: string; text: string; points: Four<string> };
+  /** Boarding, attendance, exams. */
   areas: Three<{ eyebrow: string; title: string; text: string }>;
   offline: { eyebrow: string; title: string; text: string; points: Three<TitledText> };
+  /** Transformation: what changes for each person. */
   roles: {
     eyebrow: string;
     title: string;
@@ -69,12 +79,14 @@ export interface HomeText {
     lead: string;
     items: Four<{ strong: string; text: string }>;
   };
-  start: { eyebrow: string; title: string; steps: Three<TitledText> };
+  /** Offer: what a school gets. */
+  offer: { eyebrow: string; title: string; items: Six<TitledText> };
   faq: {
     title: string;
     /** `contact`: text of a link to the contact page after the answer. */
-    items: Five<{ question: string; answer: string; contact?: string }>;
+    items: Seven<{ question: string; answer: string; contact?: string }>;
   };
+  /** Response: the call to contact. */
   cta: { title: string; primary: string; secondary: string };
   /** Example data and descriptions of the drawn app screens (D9); labels are the app's (src/app-text). */
   screens: {
@@ -91,12 +103,6 @@ export interface ContactText {
   details: {
     email: string;
     phone: string;
-    whatsapp: string;
-    /** "Write on WhatsApp": text of the WhatsApp link. */
-    whatsappLink: string;
-    reply: string;
-    /** `days`: the number of working days from src/site.ts. */
-    replyTime: (days: string) => string;
   };
   form: {
     /** Accessible name of the form. */

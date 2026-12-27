@@ -37,7 +37,7 @@ const en = {
     home: {
       title: 'darasani – School management for Tanzania',
       description:
-        'Students, attendance, fees, exams and boarding in one place, in English and Kiswahili. Works on the phones a school already has, even when the network is down.',
+        'Fees, attendance, exam results and boarding for private schools in Tanzania, in English and Kiswahili. Attendance and dorm counts also work without network.',
     },
     contact: {
       title: 'Contact – darasani',
@@ -48,157 +48,194 @@ const en = {
   home: {
     hero: {
       eyebrow: 'School management for Tanzania',
-      title: 'Run your school from a phone. Even when the network is down.',
-      lead: 'Students, attendance, fees, exams and boarding in one place, in English and Kiswahili. Built together with a pilot school in Tanzania.',
+      title: 'Know who has paid, who is in class and who is in the dorm tonight.',
+      lead: 'darasani keeps the fees, attendance, exam results and boarding of private schools in Tanzania in one system. Your staff use it in English or Kiswahili, on the phones they already have.',
       primary: 'Book a demo',
-      secondary: 'See what it does',
+      secondary: 'See how it works',
     },
-    reasons: {
-      eyebrow: 'Why schools switch',
-      title: 'What we hear from schools.',
-      lead: 'Private schools live from their fees, keep their registers on paper and work with whatever network and power there is. darasani starts from there.',
+    problem: {
+      eyebrow: 'The problem',
+      title: 'Where the work piles up today.',
+      lead: 'We learned much of this from the school organisation we are building darasani with. Perhaps your school knows it too.',
       items: [
         {
-          title: 'Fees come in parts',
-          text: 'Parents pay in instalments, in cash and by M-Pesa. The bursar needs to know who still owes what.',
+          title: 'Payments come in from everywhere',
+          text: 'One parent pays at the bank, the next by M-Pesa or Airtel Money, another in cash. The bursar has to work out which child each payment is for.',
         },
         {
-          title: 'Results take weeks',
-          text: 'Marks on paper, averages by hand, rank lists typed twice. Report cards are late.',
+          title: 'Old balances are hard to prove',
+          text: 'A family says it has paid. The answer is in a receipt book, on a bank slip or in a message on somebody’s phone.',
         },
         {
-          title: 'Network and power fail',
-          text: 'A system that only works online is not used in the classroom or in the dorm at night.',
+          title: 'A boarder is missing at roll call',
+          text: 'The Matron needs the right phone numbers at once. They are in a file in the office.',
         },
         {
-          title: 'Boarders need a count',
-          text: 'Every evening the Matron and Patron must know that every child is in the dorm, and what to do if not.',
+          title: 'The register stays in the classroom',
+          text: 'To find out who was absent this week, the head teacher has to collect the books.',
         },
         {
-          title: 'Registers get lost',
-          text: 'Admission book, Daftari la mahudhurio, receipt book: one fire or one rainy season and they are gone.',
+          title: 'Marks are added up by hand',
+          text: 'Totals, averages and positions take several evenings, and one wrong mark changes the order of the whole list.',
         },
         {
-          title: "Children's data must be protected",
-          text: 'Since the Personal Data Protection Act 2022, schools must show who can see what.',
+          title: 'The network goes down',
+          text: 'If a system only works online, teachers go back to paper the first time the internet fails during a lesson.',
         },
+      ],
+    },
+    amplify: {
+      eyebrow: 'What it costs',
+      title: 'One wrong line in the fee book.',
+      paragraphs: [
+        'Say a mother pays for two children with one M-Pesa message, and the whole amount is written down under one name. At the end of the term her second child is on the list of unpaid fees. She is upset, and the bursar spends an afternoon looking for one payment.',
+        'If this happens with twenty families, nobody trusts the list any more. Reminders go out late or to the wrong parents, while salaries, food and repairs still have to be paid every month.',
+        'In the dorm a gap like this is dangerous. When a child is not there at nine in the evening, the phone number of the parents must not be in an office that is already locked.',
+      ],
+    },
+    story: {
+      eyebrow: 'Where darasani comes from',
+      title: 'Built together with a school organisation in Tanzania.',
+      paragraphs: [
+        'We started with one organisation that runs a kindergarten, a primary school and a secondary school with boarding. We asked how fees are paid there, who counts the children in the evening and who signs which list, and built darasani around the answers.',
+        'Teachers there tried it with made-up students and told us what did not fit. They compared our monthly register with their own Daftari la mahudhurio. They also teach on Saturdays, which we had not planned for. Now darasani can do that.',
+        'darasani is still young. If your school joins now, you talk directly to the people who build it.',
       ],
     },
     fees: {
       eyebrow: 'Fees · Ada',
-      title: 'Know who still owes what, before the term ends.',
-      text: 'Set the fees per level and year, split them into instalments and add sibling discounts or sponsors. The bursar records each payment, in cash or M-Pesa; the balance and the arrears list are right at once.',
+      title: 'Every payment under the right child.',
+      text: 'You set the fees for each level and year and split them into instalments. The bursar records a payment from the bank slip or the mobile money message and can divide it among brothers and sisters. The new balance is there straight away.',
       points: [
-        'A fee account per child, with the statement as PDF',
-        'Payment reminders in Kiswahili from the arrears list',
-        'Reversals stay visible; only the director can reverse a payment',
+        'Bank, M-Pesa, Mixx by Yas, Airtel Money, HaloPesa and cash',
+        'A list of overdue fees, and reminder letters in Kiswahili to print for the parents',
+        'A payment confirmation as PDF, with the new balance of each child',
+        'Only the director can reverse a payment, and the reversal stays visible',
       ],
     },
     areas: [
       {
+        eyebrow: 'Boarding · Bweni',
+        title: 'A count in every dorm, every evening',
+        text: 'The Matron or Patron marks each child at roll call and again in the dorm. If a child is missing, the phone shows whom to call first, followed by the numbers of the parents.',
+      },
+      {
         eyebrow: 'Attendance · Mahudhurio',
-        title: 'The register, filled in on the phone.',
-        text: 'P, L, A and E as on paper. The monthly Daftari la mahudhurio comes out as PDF, ready to print and sign.',
+        title: 'The class register on the phone',
+        text: 'Teachers mark each child as present, late, absent or excused. At the end of the month you print the Daftari la mahudhurio as a PDF and sign it.',
       },
       {
         eyebrow: 'Exams · Mitihani',
-        title: 'Marks in, result lists out.',
-        text: 'Teachers enter the marks, the school leadership checks and publishes the results. Grading scales per school; totals, averages and positions are calculated, as PDF and Excel.',
-      },
-      {
-        eyebrow: 'Boarding · Bweni',
-        title: 'Every boarder counted, every evening.',
-        text: 'Roll call and dorm check in every dorm. If a child is missing, the alarm chain shows who to call, in order.',
+        title: 'Results without the calculator',
+        text: 'Subject teachers enter their marks. darasani works out totals, averages, grades and positions. The school leadership checks the results and publishes them, as PDF or Excel.',
       },
     ],
     offline: {
       eyebrow: 'Offline · Bila mtandao',
-      title: 'No network in the classroom? Take attendance anyway.',
-      text: 'Attendance and the evening counts in the dorms work without network. The phone keeps the entries and sends them as soon as there is network again. A bar at the top always says what is still waiting.',
+      title: 'Attendance and dorm counts work without network.',
+      text: 'The phone keeps what your staff enter and sends it when the network is back. A bar at the top shows how many entries are still waiting. Other parts, such as fees and exams, need a connection.',
       points: [
-        { title: 'Any phone with a browser', text: 'No app store needed.' },
         {
-          title: 'Class lists stay on the phone',
-          text: 'For 7 days without network, then they are deleted for safety.',
+          title: 'Nothing to install',
+          text: 'Your staff open darasani in the browser of their phone.',
         },
         {
-          title: 'Nothing is lost',
-          text: 'Entries waiting to be sent stay on the phone, also after signing out.',
+          title: 'Class lists for 7 days',
+          text: 'They stay on the phone for up to 7 days without network. After that they are deleted to protect the children.',
+        },
+        {
+          title: 'Entries wait on the phone',
+          text: 'They are sent within 7 days, once the same person is signed in and has network. Anyone who signs out earlier gets a warning first.',
         },
       ],
     },
     roles: {
       eyebrow: 'For your school',
-      title: 'One system, and each person sees their part.',
-      lead: 'For a single school or an organisation with several schools: pre-primary, primary and secondary, day and boarding.',
+      title: 'What changes for your staff.',
+      lead: 'Each person sees the part of the school they work with. An organisation with several schools, from pre-primary to secondary, works in one system.',
       items: [
         {
           role: 'Director',
           other: 'Mkurugenzi',
-          text: 'All schools of the organisation: students, fees, exams, users and roles.',
-        },
-        {
-          role: 'Head teacher',
-          other: 'Mwalimu mkuu',
-          text: 'Their school: streams, registers and results; corrects attendance and marks until the end of the term.',
-        },
-        {
-          role: 'Academic teacher',
-          other: 'Mwalimu wa taaluma',
-          text: 'Exams, mark lists and the results of the school.',
+          text: 'Opens darasani and sees how much of the fees due has come in, for each school.',
         },
         {
           role: 'Bursar',
           other: 'Mhasibu',
-          text: 'Fee accounts, payments, reminders and the arrears list.',
+          text: 'Finds the child and its payments while the parent is still on the phone.',
+        },
+        {
+          role: 'Head teacher',
+          other: 'Mwalimu mkuu',
+          text: 'Sees which classes have taken attendance today and which registers are still open.',
+        },
+        {
+          role: 'Academic teacher',
+          other: 'Mwalimu wa taaluma',
+          text: 'Sees which mark lists are missing and prints the result list when all marks are in.',
         },
         {
           role: 'Secretary',
           other: 'Katibu',
-          text: 'Admissions, enrolments and the contacts of the children.',
+          text: 'Keeps the contacts, photo and documents of a child in one student record.',
         },
         {
           role: 'Teachers, Matron, Patron',
           other: 'Walimu, Matroni, Patroni',
-          text: 'Attendance of their class and the counts in their dorms, on the phone.',
+          text: 'Take attendance or count the dorm on their own phone, also without network.',
         },
       ],
     },
     privacy: {
       eyebrow: 'Data protection · Ulinzi wa taarifa',
-      title: "Children's data, handled with care.",
-      lead: 'darasani helps your school meet the Personal Data Protection Act 2022. Each school organisation has its own data, strictly apart from all others.',
+      title: 'Who can see what about a child.',
+      lead: 'A school knows private things about its children, such as their family situation or an illness. In darasani, the data of each organisation is kept apart from all others, and the role of a person decides what they can open.',
       items: [
         {
-          strong: 'Roles decide who sees what.',
-          text: "A child's confidential background is shown only to those allowed to read it, and every version keeps its author.",
+          strong: 'The confidential background of a child',
+          text: 'is open only to the director, the head teacher and the class teacher.',
         },
         {
-          strong: 'Every change is recorded',
-          text: 'in the audit log. Deleted records go to a recycle bin and can be restored.',
+          strong: 'Every change is recorded,',
+          text: 'with the person and the time. Deleted records can be restored for a while.',
         },
         {
-          strong: 'Train in a sandbox',
-          text: 'with made-up children before real data goes in.',
+          strong: 'Signing in takes two steps:',
+          text: 'the password and, for example, a code from an app on the phone.',
         },
-        { strong: 'Daily backups', text: 'and sign-in with a second factor.' },
+        {
+          strong: 'Backups run every day.',
+          text: 'They are encrypted and stored in a separate place.',
+        },
       ],
     },
-    start: {
-      eyebrow: 'How to start',
-      title: 'Try it with your staff first.',
-      steps: [
+    offer: {
+      eyebrow: 'What you get',
+      title: 'Try it first, then start with the part you need most.',
+      items: [
         {
-          title: 'Talk to us',
-          text: 'By phone, WhatsApp or email. Tell us about your school, and we show you darasani.',
+          title: 'A demo',
+          text: 'We show you darasani with made-up students and answer your questions, in English or Kiswahili.',
         },
         {
-          title: 'Practise in the sandbox',
-          text: 'Your staff try every step with made-up data, in their own language.',
+          title: 'Practice for your staff',
+          text: 'Your staff try every step with made-up data before the first real child is entered.',
         },
         {
-          title: 'Go live when you are ready',
-          text: 'Switch on only the parts you need: attendance first, fees or boarding later.',
+          title: 'A guide for each role',
+          text: 'From the director to the cook, each role has its own onboarding guide with pictures of the app, in English and Kiswahili.',
+        },
+        {
+          title: 'Videos for each role',
+          text: 'They show the daily steps in the app. We are making them for every role, in English and Kiswahili, starting with teachers, Matrons, Patrons and cooks.',
+        },
+        {
+          title: 'Your student list from Excel',
+          text: 'You fill in our Excel template. darasani shows you a preview with the errors marked before anything is saved.',
+        },
+        {
+          title: 'Only the parts you use',
+          text: 'Fees, boarding, kitchen store, inventory and sponsors can each be switched on or off. Attendance and exams are always included.',
         },
       ],
     },
@@ -208,34 +245,44 @@ const en = {
         {
           question: 'Do we need new devices?',
           answer:
-            'No. darasani runs in the browser of the phones and computers your staff already have.',
+            'Usually not. Your staff need a smartphone or a computer with a browser. A basic phone without a browser is not enough.',
+        },
+        {
+          question: 'Is darasani connected to M-Pesa or our bank?',
+          answer:
+            'Not at the moment. Parents pay the school as they do today, and the bursar records the payment from the slip or the message. The money never passes through darasani.',
+        },
+        {
+          question: 'Do we have to type in all our students?',
+          answer:
+            'No. You can bring them in from an Excel template, with their class and parents. You check the preview and correct mistakes there before the students are added.',
+        },
+        {
+          question: 'What happens when the network is down?',
+          answer:
+            'Your staff can still take attendance and count the dorms. The phone sends the entries when the network is back. For everything else you need a connection.',
         },
         {
           question: 'Is everything available in Kiswahili?',
           answer:
-            'Yes. Every screen of the app is in English and Kiswahili, and each person chooses their language. Payment reminders for parents are always in Kiswahili.',
+            'Yes. Each person chooses English or Kiswahili. Payment reminders for parents are always in Kiswahili.',
         },
         {
           question: 'Can we manage several schools?',
           answer:
-            'Yes. An organisation with several schools works in one system. The director sees all schools, the staff of a school see their own.',
-        },
-        {
-          question: 'Does it work without internet?',
-          answer:
-            'Attendance and the evening counts in the dorms work without network. The phone keeps the entries and sends them when the network is back.',
+            'Yes. The director sees all schools of the organisation, and the staff of a school see their own.',
         },
         {
           question: 'What does it cost?',
           answer:
-            'That depends on what your school needs. Tell us about your school, and we will talk about it together.',
+            'That depends on the size of your school and the parts you use. Tell us about your school, and we will make you an offer.',
           contact: 'Talk to us',
         },
       ],
     },
     cta: {
-      title: 'Would you like to see darasani at your school?',
-      primary: 'Contact us',
+      title: 'Tell us how your school works, and we will show you darasani.',
+      primary: 'Book a demo',
       secondary: 'Read the user guide',
     },
     screens: {
@@ -257,10 +304,6 @@ const en = {
     details: {
       email: 'Email',
       phone: 'Phone',
-      whatsapp: 'WhatsApp',
-      whatsappLink: 'Write on WhatsApp',
-      reply: 'We reply',
-      replyTime: (days) => `within ${days} working days`,
     },
     form: {
       label: 'Contact form',
@@ -269,7 +312,7 @@ const en = {
       roleNone: 'Please choose',
       roles: ['Director', 'Head teacher', 'Bursar', 'Other'],
       school: 'School or organisation',
-      phone: 'Phone or WhatsApp',
+      phone: 'Phone',
       email: 'Email',
       optional: '(optional)',
       message: 'Message',
@@ -281,7 +324,7 @@ const en = {
     errors: {
       name: 'Please enter your name.',
       school: 'Please enter your school or organisation.',
-      phone: 'Please enter a phone or WhatsApp number.',
+      phone: 'Please enter a phone number.',
       email: 'Please enter a valid email address, or leave the field empty.',
       message: 'Please write a message.',
       consent: 'Please agree so that we can answer your request.',

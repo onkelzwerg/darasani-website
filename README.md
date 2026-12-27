@@ -58,9 +58,16 @@ The labels of the drawn app screens are the texts of the app, copied from
 more (`test/standalone.test.ts` skips that comparison): when the app changes a text shown on the
 drawn screens, copy the new wording into `src/app-text/texts.ts` by hand.
 
+The start page follows PASTOR: problem, amplify, story and solution, transformation, offer, response
+(`HomeText` in `src/content/types.ts`). It claims only what the app does today. It does not mention
+the Personal Data Protection Act or a registration with the PDPC until the registration exists, and
+it carries no testimonials until a school has given one.
+
 ## Release build
 
-1. Fill in every detail of the operator in `src/site.ts` and have the legal texts reviewed.
+1. Fill in every detail of the operator in `src/site.ts` and have the legal texts reviewed. A detail
+   that does not apply (no register entry, no VAT ID) is `null`: its line and an empty heading
+   disappear from the legal texts.
 2. Have the Kiswahili texts reviewed; set `reviewed: true` in `src/legal/sw/*.md`.
 3. Set the final origin in `astro.config.ts` (`site`, provisionally `https://darasani.app`).
 4. `WEBSITE_RELEASE=1 pnpm build`, then deliver `dist/`.
@@ -81,8 +88,8 @@ immutable`. HTML: `Cache-Control: no-cache` or an equivalent.
   script or style) are in [`public/_headers`](public/_headers), in Cloudflare's format. Another
   server needs the same headers. With `PUBLIC_CONTACT_ENDPOINT` on another host, add that origin
   to `form-action`.
-- The privacy policy states what the host logs and for how long (`hoster` and
-  `logRetentionDays` in `src/site.ts`); configure the server to match.
+- The privacy policy states what the host logs (`hoster` in `src/site.ts`) and that we keep no log
+  files of our own; configure the server to match.
 
 `e2e/static-server.ts` serves `dist/` this way, with the headers of `_headers`, so the end-to-end
 tests run under the real Content-Security-Policy.
@@ -107,10 +114,10 @@ its own). On the Free plan, requests for static files cost nothing.
    the privacy policy no longer hold and the Content-Security-Policy blocks what is injected:
    Web Analytics, Zaraz, Rocket Loader, Email Address Obfuscation (Scrape Shield), Bot Fight Mode
    (sets the cookie `__cf_bm`).
-5. In the privacy policy, `logRetentionDays` is still open: take the period from Cloudflare's
-   data processing agreement and privacy policy.
+5. Accept Cloudflare's data processing addendum in the account. Leave Logpush and Workers logs off:
+   the privacy policy says that we keep no log files of our own.
 
-For a demo that should not be public yet (the legal notice still shows placeholders), put
+For a demo that should not be public yet (the legal and the Kiswahili texts have not been reviewed yet), put
 Cloudflare Access in front of `darasani.app` (Zero Trust → Access → Applications; free for up to
 50 users), so only invited addresses see the website.
 
